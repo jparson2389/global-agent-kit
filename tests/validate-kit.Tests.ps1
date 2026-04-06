@@ -78,7 +78,14 @@ BeforeAll {
             ExitCode = 0
         }
         try {
-            $result.Output = & pwsh -NoProfile -NonInteractive -File $fakePsd @ExtraArgs 2>&1 | Out-String
+            # Run the script with -File (correct named-param binding).
+            # To also capture stream 3 (Write-Warning), we spawn an inner pwsh
+            # via -Command that itself calls pwsh -File and merges 3>&1 2>&1.
+            # The inner pwsh exit code propagates via $LASTEXITCODE.
+            $escapedPath = $fakePsd -replace '"', '\"'
+            $innerArgs   = $ExtraArgs -join ' '
+            $cmd = "pwsh -NoProfile -NonInteractive -File `"$escapedPath`" $innerArgs 3>&1 2>&1; exit `$LASTEXITCODE"
+            $result.Output = & pwsh -NoProfile -NonInteractive -Command $cmd | Out-String
             $result.ExitCode = $LASTEXITCODE
         }
         catch {
@@ -303,11 +310,9 @@ Describe 'validate-kit.ps1' {
                 $fakeScripts = Join-Path $t 'scripts'
                 New-Item -ItemType Directory -Path $fakeScripts -Force | Out-Null
                 Copy-Item -LiteralPath $script:ScriptPath -Destination (Join-Path $fakeScripts 'validate-kit.ps1') -Force
-                $out = & pwsh -NoProfile -NonInteractive -Command {
-                    $env:VALIDATE_KIT_EXPECT_IDE = 'cursor'
-                    & (Join-Path $args[0] 'scripts/validate-kit.ps1') 2>&1
-                    $LASTEXITCODE
-                } -args $t 2>&1 | Out-String
+                $fakePsd = (Join-Path $fakeScripts 'validate-kit.ps1') -replace "'", "''"
+                $out = & pwsh -NoProfile -NonInteractive -Command `
+                    "`$env:VALIDATE_KIT_EXPECT_IDE = 'cursor'; & '$fakePsd' 3>&1 2>&1" | Out-String
                 $out | Should -Match "(?i)cursor|expected"
             } finally { Remove-TempKit $t }
         }
