@@ -1,0 +1,27 @@
+# IDE / local state
+.cursor/
+.vscode/
+.idea/
+*.code-workspace
+
+# Secrets / local config
+.env
+.env.*
+*.local
+
+# Cursor research notes (unformatted, local only)
+docs/CURSOR-RESEARCH.md
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
