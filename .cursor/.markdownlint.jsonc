@@ -1,0 +1,4 @@
+// Overrides repo-root handbook config for Cursor-projected kit files under `.cursor/`.
+{
+    "extends": "../.markdownlint.kit.jsonc"
+}

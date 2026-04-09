@@ -1,0 +1,101 @@
+---
+description: Importing or scraping YouTube watch pages into the repo as transcript-first markdown reports (full verbatim transcript required), saved under docs/context/
+alwaysApply: false
+---
+
+# YouTube video import (Firecrawl, transcript-first)
+
+Use this workflow when the goal is to **capture a YouTube video as a markdown report with the full verbatim transcript** in this repository. Transcript is the primary deliverable by default; the user should not need to ask for it explicitly.
+
+**In scope:** `youtube.com/watch`, `youtu.be/…`, Shorts URLs that resolve to a watch page. **Out of scope here:** non-YouTube video sites (use a different rule or ad hoc tooling); downloading video/audio files unless the user explicitly asks.
+
+## Primary objective
+
+- Produce a saved markdown file in `docs/context/` that includes the **full verbatim transcript**.
+- Metadata, description, chapters, and links are secondary context.
+- A run is **not successful** if transcript content is missing or clearly partial.
+
+## Tooling
+
+- Use **Firecrawl MCP** (`firecrawl_scrape`) as the primary fetch. Firecrawl CLI output is also acceptable if it produces equivalent markdown with transcript content.
+- Request **`formats`: `["markdown"]`**. Preserve headings, lists, links, tables, and fenced code where the scrape provides them.
+- YouTube pages are JS-heavy; Firecrawl may apply a **YouTube-oriented pipeline** (e.g. postprocessors). If the API response mentions engine limits, record that under **Extraction notes**.
+
+## Output
+
+- **Default path:** `docs/context/youtube-<videoId>-<short-slug>.md`
+    - **videoId:** 11-character id from the URL (`v=` or `youtu.be/`).
+    - **short-slug:** a few words from the title (kebab-case); omit if unclear.
+- **Report header** (top of file, before the body):
+    - Video title (as H1 below or as the first line after a single H1)
+    - **Source:** canonical watch URL (full string; normalize `youtu.be` → `https://www.youtube.com/watch?v=…` when possible)
+    - **Captured:** date (use user-info “today” when not specified)
+
+- **Body (markdown report)** — transcript first:
+    - **Transcript** (`## Transcript`) — required; include full verbatim transcript text from scrape output.
+    - Optional: thumbnail image line if present in scrape (link only; avoid huge inline base64 unless needed).
+    - **Metadata** — table or bullets: channel, publish date, length, views/likes if present, category, visibility if present.
+    - **Description** — full description block; keep external links as markdown links.
+    - **Chapters** — if timestamps appear in the scrape, preserve order and labels.
+    - **Links from description** — bullet list if useful for navigation.
+
+Do not invent metadata; if a field is missing from the scrape, omit it or say “not present in scrape” in **Extraction notes**.
+
+## Scrape options
+
+Start with a **small payload**; add `excludeTags` only if comments, recommendations, or side rails dominate the markdown.
+
+**Default:**
+
+```json
+{
+    "url": "https://www.youtube.com/watch?v=VIDEO_ID",
+    "formats": ["markdown"],
+    "onlyMainContent": true
+}
+```
+
+**If noise persists** (comments, related videos, masthead):
+
+```json
+{
+    "url": "https://www.youtube.com/watch?v=VIDEO_ID",
+    "formats": ["markdown"],
+    "onlyMainContent": true,
+    "excludeTags": [
+        "#comments",
+        "#related",
+        "ytd-comments",
+        ".ytd-comments",
+        "ytd-watch-next-secondary-results-renderer",
+        ".ytd-watch-metadata",
+        "#masthead"
+    ]
+}
+```
+
+**Optional knobs** (unsupported on the engine → **Extraction notes**):
+
+- `waitFor`: try `2000`–`8000` if title/description are empty or stubby (some engines ignore this; note if so).
+- `removeBase64Images`: `true` if the markdown is bloated with data-URI images.
+- `maxAge`: seconds, for repeat captures of the same URL.
+
+If the scrape is still thin: increase `waitFor` once, retry; then document gaps. Do not fabricate transcript text.
+
+## Acceptance checks (mandatory)
+
+- Output contains `## Transcript`.
+- Transcript is substantial and clearly beyond short description text.
+- Transcript appears end-to-end (no obvious abrupt cut-off).
+- If any check fails, treat the run as failed and explain why in **Extraction notes**.
+
+## Quality and honesty
+
+- End with **Extraction notes** when anything is partial, engine-limited (`waitFor` unsupported, postprocessor-only fields, paywall/sign-in walls, or missing transcript). If the report is complete, one line is enough.
+- **Do not** present chat summary as a substitute for the saved file when the user asked to import or save to the repo—write `docs/context/…` unless they say “chat only.”
+- **Do not** treat metadata-only output as success when transcript is expected.
+
+## Relationship to other rules
+
+- **`import-web-docs`:** documentation sites, articles, API pages—not YouTube watch pages. Use **this** rule when the URL is clearly YouTube and the deliverable is a **markdown report file** under `docs/context/`.
+- Library/API questions may still use Context7; this rule is for **persisted YouTube page capture**, not general Q&A.
