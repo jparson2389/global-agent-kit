@@ -23,7 +23,7 @@
 
 **Source URL:** <https://code.claude.com/docs/en/sub-agents>
 **HTTP status:** 200 OK (confirmed by Context7)
-**Confidence: HIGH**
+**Confidence:** HIGH
 <!-- prettier-ignore-start -->
 | Field                | Finding                                                                                                                                                                     | Quote / Note                                                                                                                  |
 |----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
@@ -104,7 +104,7 @@
 - <https://opencode.ai/docs/agents/> — 200 OK
 - <https://opencode.ai/docs/config/> — 200 OK
 
-**Confidence: HIGH**
+**Confidence:** HIGH
 
 <!-- prettier-ignore-start -->
 | Field                | Finding                                                                                                             | Quote / Note                                                  |
@@ -129,7 +129,7 @@
 - <https://docs.windsurf.com/windsurf/cascade/agents-md> — 200 OK
 - <https://docs.windsurf.com/windsurf/cascade/skills> — 200 OK
 
-**Confidence: HIGH**
+**Confidence:** HIGH
 
 <!-- prettier-ignore-start -->
 | Field                      | Finding                                        | Quote / Note                                                                                                                                         |
@@ -186,7 +186,7 @@ What we **can** say safely:
 **Primary source:** <https://developers.openai.com/codex/subagents>  
 **In-repo notes (curated from official Codex docs):** [`docs/codex/SUBAGENTS.md`](codex/SUBAGENTS.md), [`docs/codex/AGENTS.md`](codex/AGENTS.md)  
 **HTTP status:** 200 OK (subagents page; spot-check in browser if automations return 403)  
-**Confidence: HIGH**
+**Confidence:** HIGH
 
 Codex uses **two different mechanisms**; do not conflate them in installer design:
 

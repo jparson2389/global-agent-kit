@@ -1,6 +1,9 @@
 # Normalize line endings across platforms
 * text=auto
 
+# Markdown files must stay LF (Prettier enforces LF on CI)
+*.md text eol=lf
+
 # Shell scripts must stay LF
 *.sh text eol=lf
 
