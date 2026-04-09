@@ -18,11 +18,13 @@ Assess a code change for correctness, quality, security, and standards complianc
 
 ## Agent delegation
 
+<!-- prettier-ignore-start -->
 | Step                               | Agent                         | Input                                  | Output                                                               |
 | ---------------------------------- | ----------------------------- | -------------------------------------- | -------------------------------------------------------------------- |
 | 1. General quality and correctness | `agents/reviewer.md`          | Diff or changed files                  | Severity-ranked issue list, missing tests, style drift               |
 | 2. Security review (conditional)   | `agents/security-reviewer.md` | Same diff, focused on security surface | Security findings: secrets, authz, input validation, dependency risk |
 | 3. Craft polish (optional)         | `agents/perfectionist.md`     | Reviewed files                         | Naming, dead code, comment accuracy issues                           |
+<!-- prettier-ignore-end -->
 
 Step 2 is **required** when the change touches: authentication, authorization, session management, secrets or credentials, external input handling, dependency additions, or logging of sensitive data.
 
@@ -49,12 +51,14 @@ A review report containing:
 
 ## Severity guide
 
+<!-- prettier-ignore-start -->
 | Level | Meaning                                                  | Merge impact                                 |
 | ----- | -------------------------------------------------------- | -------------------------------------------- |
 | P1    | Bug, security issue, or data loss risk                   | Blocks merge                                 |
 | P2    | Significant logic flaw or missing critical test          | Blocks merge                                 |
 | P3    | Style drift, imprecise naming, missing non-critical test | Fix preferred; mergeable with acknowledgment |
 | P4    | Minor polish, cosmetic                                   | Non-blocking                                 |
+<!-- prettier-ignore-end -->
 
 ## Verification
 

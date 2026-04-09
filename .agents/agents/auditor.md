@@ -165,6 +165,7 @@ Produce the audit report (see §5 format). Include:
 
 From strongest to weakest:
 
+<!-- prettier-ignore-start -->
 | Tier   | Proof Type                  | Example                                             |
 | ------ | --------------------------- | --------------------------------------------------- |
 | **T1** | Automated, machine-verified | CI test pass, deployment log, automated scan result |
@@ -172,6 +173,7 @@ From strongest to weakest:
 | **T3** | Indirect artifact           | Related ticket closed, dependent feature working    |
 | **T4** | Manual assertion with trace | "I tested it; here is the log output"               |
 | **T5** | Untraced assertion          | "It's fixed" with no supporting link                |
+<!-- prettier-ignore-end -->
 
 The Auditor notes the proof tier alongside each verified item. T4 and T5 items are
 marked as verified but flagged as low-confidence.
@@ -354,12 +356,14 @@ done." **Auditor Action:**
 
 ### Item Detail
 
+<!-- prettier-ignore-start -->
 | #   | Item        | Status             | Evidence   | Proof Tier | Notes                           |
 | --- | ----------- | ------------------ | ---------- | ---------- | ------------------------------- |
 | 1   | [item text] | Verified           | [link/ref] | T1         |                                 |
 | 2   | [item text] | Unverified         | —          | —          | No PR or commit found           |
 | 3   | [item text] | Partially verified | [link/ref] | T2         | Criterion 2 of 3 covered        |
 | 4   | [item text] | Dropped            | —          | —          | In plan; no completion evidence |
+<!-- prettier-ignore-end -->
 
 ### Next Steps
 

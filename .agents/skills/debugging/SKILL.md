@@ -79,6 +79,7 @@ second request) before editing.
 
 ## Failure modes and responses
 
+<!-- prettier-ignore-start -->
 | Symptom                        | Likely cause               | Response                                                         |
 | ------------------------------ | -------------------------- | ---------------------------------------------------------------- |
 | Fix “works” but test still red | Wrong test or wrong fix    | Re-read assertion; ensure test matches user intent               |
@@ -87,6 +88,7 @@ second request) before editing.
 | Error only in prod             | Data scale, config, deploy | Compare configs; use **discovery** for runtime paths             |
 | Bug returns after weeks        | Missing regression test    | Add regression test; document invariant                          |
 | OOM or timeout                 | Hot path, N+1, deadlock    | **Performance Investigator** or **Integrationist**               |
+<!-- prettier-ignore-end -->
 
 ## Cross-stack notes
 
@@ -169,11 +171,13 @@ debugging/
 
 ## Hypothesis matrix (template)
 
+<!-- prettier-ignore-start -->
 | #   | Hypothesis             | Would show as…         | Falsify with…         |
 | --- | ---------------------- | ---------------------- | --------------------- |
 | 1   | Wrong input validation | 4xx on edge payload    | Minimal repro request |
 | 2   | Regression in dep      | Passes on lockfile pin | Diff lockfile test    |
 | 3   | Race in async          | Rare failure           | Stress test, `-race`  |
+<!-- prettier-ignore-end -->
 
 Update the matrix as you learn; delete rows when falsified.
 

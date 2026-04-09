@@ -78,6 +78,7 @@ Plans that skip (3) tend to fail in the middle; plans that skip (5) fail in prod
 
 ## Failure modes and responses
 
+<!-- prettier-ignore-start -->
 | Symptom                            | Likely cause          | Response                                       |
 | ---------------------------------- | --------------------- | ---------------------------------------------- |
 | Tasks too large (“implement auth”) | Missing decomposition | Break into verifiable slices                   |
@@ -85,6 +86,7 @@ Plans that skip (3) tend to fail in the middle; plans that skip (5) fail in prod
 | Verification is vague (“works”)    | Untestable criteria   | Replace with command, test name, or observable |
 | Plan ignores CI/deploy             | Ops blind spot        | Add **release** / **testing** steps            |
 | Endless tasks                      | Scope creep           | **MVP** slice + **defer** list                 |
+<!-- prettier-ignore-end -->
 
 ## Cross-stack notes
 
@@ -178,8 +180,10 @@ planning/
 
 **Unknowns / decisions:**
 
+<!-- prettier-ignore-start -->
 | Item | Owner | Due |
 | ---- | ----- | --- |
+<!-- prettier-ignore-end -->
 
 **Tasks (ordered):**
 

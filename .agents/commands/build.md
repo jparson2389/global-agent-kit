@@ -17,12 +17,14 @@ Implement a requested change correctly, minimally, and in keeping with the repo'
 
 ## Agent delegation
 
+<!-- prettier-ignore-start -->
 | Step                  | Agent / Skill                     | Input                       | Output                                   |
 | --------------------- | --------------------------------- | --------------------------- | ---------------------------------------- |
 | 1. Orient (if needed) | `agents/generalist.md`            | Request + repo              | Relevant files, conventions, constraints |
 | 2. Implement          | `skills/implementation/SKILL.md`  | Scoped change + conventions | Working code change                      |
 | 3. Verify             | `agents/reviewer.md` (quick pass) | Changed files               | Obvious issues caught before handoff     |
 | 4. Escalate if needed | Route to specialist (see below)   | Specific concern            | Specialist assessment                    |
+<!-- prettier-ignore-end -->
 
 Escalation routes:
 

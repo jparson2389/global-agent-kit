@@ -32,6 +32,7 @@ Reviewer** subagent rather than mixing them with style nits.
 
 Use these labels consistently in the **Findings** section:
 
+<!-- prettier-ignore-start -->
 | Level            | Meaning                                                                      | Typical examples                                       | Merge?                                  |
 | ---------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------- |
 | **S0 — Blocker** | Data loss, security hole, broken prod path, legal/compliance violation       | Missing authz, secret in repo, migration destroys data | **No**                                  |
@@ -39,6 +40,7 @@ Use these labels consistently in the **Findings** section:
 | **S2 — Medium**  | Maintainability, missing tests for **nontrivial** logic, error handling gaps | No test for edge case; leaky abstraction               | **Fix** or **ticket** with owner        |
 | **S3 — Low**     | Naming, small duplication, minor doc gaps                                    | Typo in comment; slight refactor opportunity           | **Optional** follow-up                  |
 | **S4 — Nit**     | Pure style where **linter** already exists; subjective prefs                 | Whitespace debates                                     | **Avoid** unless repo standard violated |
+<!-- prettier-ignore-end -->
 
 If severity is unclear, **assume higher** until resolved.
 

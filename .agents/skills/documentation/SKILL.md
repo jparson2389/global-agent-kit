@@ -73,6 +73,7 @@ confuses readers.
 
 ## Failure modes and responses
 
+<!-- prettier-ignore-start -->
 | Symptom              | Likely cause           | Response                                            |
 | -------------------- | ---------------------- | --------------------------------------------------- |
 | Docs contradict code | Drift                  | Fix doc **or** file issue; cite **source of truth** |
@@ -80,6 +81,7 @@ confuses readers.
 | Examples don’t run   | Wrong cwd / OS         | State **cwd**; **Windows** vs **Unix** notes        |
 | Copy-paste breaks    | Placeholders `<TOKEN>` | Mark placeholders; never real secrets               |
 | Stale screenshots    | UI changed             | **Date** screenshots or prefer **text**             |
+<!-- prettier-ignore-end -->
 
 ## Cross-stack notes
 

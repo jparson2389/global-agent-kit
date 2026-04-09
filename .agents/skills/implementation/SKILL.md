@@ -85,6 +85,7 @@ acceptable substitute** (e.g. static review + partial tests), never silent omiss
 
 ## Failure modes and responses
 
+<!-- prettier-ignore-start -->
 | Symptom                              | Likely cause        | Response                                                     |
 | ------------------------------------ | ------------------- | ------------------------------------------------------------ |
 | Diff balloons across unrelated files | Scope creep         | Revert unrelated hunks; split follow-up tasks                |
@@ -93,6 +94,7 @@ acceptable substitute** (e.g. static review + partial tests), never silent omiss
 | Merge conflicts after long branch    | Delayed integration | Smaller PRs; rebase early; **planning** for sequencing       |
 | Performance regression               | Hot path change     | **Performance Investigator** subagent; baseline before/after |
 | Secret in diff                       | Accidental commit   | Remove, rotate secret, **Security Reviewer** pattern         |
+<!-- prettier-ignore-end -->
 
 ## Cross-stack notes
 

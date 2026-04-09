@@ -323,6 +323,7 @@ been over this." **Skeptic Action:**
 
 ## Assumption Taxonomy Reference
 
+<!-- prettier-ignore-start -->
 | Class          | Definition                                                  | Default Action                                   |
 | -------------- | ----------------------------------------------------------- | ------------------------------------------------ |
 | **Validated**  | Tested with data, experiment, or direct observation         | None required; document the evidence             |
@@ -330,6 +331,7 @@ been over this." **Skeptic Action:**
 | **Untested**   | Believed true; no evidence gathered                         | Identify cheapest validation; assign owner       |
 | **Fragile**    | True under current conditions; fails under realistic stress | Treat as blocker or mitigate before proceeding   |
 | **Unexamined** | Embedded assumption nobody noticed                          | Stop; classify; escalate or validate immediately |
+<!-- prettier-ignore-end -->
 
 ---
 

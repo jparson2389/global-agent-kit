@@ -72,6 +72,7 @@ coordinate between both.
 
 For each symptom, maintain explicit hypotheses and falsification steps:
 
+<!-- prettier-ignore-start -->
 | Hypothesis          | Likely if…                              | Falsify with…                       |
 | ------------------- | --------------------------------------- | ----------------------------------- |
 | N+1 queries         | DB time dominates; many similar queries | Query log, ORM debug, explain plans |
@@ -79,6 +80,7 @@ For each symptom, maintain explicit hypotheses and falsification steps:
 | Lock contention     | CPU moderate but throughput collapses   | Contention profiles, thread dumps   |
 | External dependency | Outbound timeouts; high tail latency    | Trace spans, dependency metrics     |
 | Garbage churn       | High alloc rate; sawtooth memory        | Allocation profiles, GC logs        |
+<!-- prettier-ignore-end -->
 
 ### 5. Fix verification
 

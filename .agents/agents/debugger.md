@@ -30,6 +30,7 @@ Responder** when **stabilization** must precede deep analysis.
 
 Climb in order; do not skip rungs without recording **why**.
 
+<!-- prettier-ignore-start -->
 | Step                      | Goal                                                    | Output                        |
 | ------------------------- | ------------------------------------------------------- | ----------------------------- |
 | **R1 — Observe**          | Capture exact **error**, **timestamp**, **environment** | Log snippet, test name, stack |
@@ -38,6 +39,7 @@ Climb in order; do not skip rungs without recording **why**.
 | **R4 — Isolate boundary** | **Local** vs **CI** vs **prod**                         | Environment diff list         |
 | **R5 — Binary search**    | **Commits** or **config** halves                        | Narrow regression window      |
 | **R6 — Instrument**       | Extra **logging** / **assert** in one place             | Confirms mechanism            |
+<!-- prettier-ignore-end -->
 
 If **R4** shows **only prod**, use **safe** logging and **staging**—do not
 **experiment** on users.
@@ -46,10 +48,12 @@ If **R4** shows **only prod**, use **safe** logging and **staging**—do not
 
 Maintain a small table; update as you learn:
 
+<!-- prettier-ignore-start -->
 | ID  | Hypothesis                      | P(rough) | Would show as… | Falsify with…        | Status |
 | --- | ------------------------------- | -------- | -------------- | -------------------- | ------ |
 | H1  | e.g. Null pointer on empty list | 40%      | NPE at line L  | Unit test with `[]`  | open   |
 | H2  | e.g. Race in async cleanup      | 25%      | Flaky 1/20     | Stress test, `-race` | open   |
+<!-- prettier-ignore-end -->
 
 **Rules:**
 

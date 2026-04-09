@@ -18,11 +18,13 @@ Orient to a new or unfamiliar repository — understand its structure, conventio
 
 ## Agent delegation
 
+<!-- prettier-ignore-start -->
 | Step                                | Agent                  | Input                         | Output                                                |
 | ----------------------------------- | ---------------------- | ----------------------------- | ----------------------------------------------------- |
 | 1. Structural orientation           | `agents/generalist.md` | Repo root                     | Stack, entry points, directory map, key conventions   |
 | 2. Deep research (if needed)        | `agents/researcher.md` | Specific unknowns from step 1 | Evidence on architecture, design decisions, or domain |
 | 3. Risk scan (for significant work) | `agents/helicopter.md` | Repo + planned work           | Big-picture risks, known debt, blind spots            |
+<!-- prettier-ignore-end -->
 
 Steps 2 and 3 are conditional: invoke Researcher when the orientation surfaces significant unknowns about intent or design; invoke Helicopter when the upcoming work is large or cross-cutting.
 

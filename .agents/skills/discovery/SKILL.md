@@ -72,6 +72,7 @@ Weak signal: directory names alone—**confirm** with a file read.
 
 ## Failure modes and responses
 
+<!-- prettier-ignore-start -->
 | Symptom                               | Likely cause           | Response                                                       |
 | ------------------------------------- | ---------------------- | -------------------------------------------------------------- |
 | Multiple conflicting run instructions | Doc drift              | Note conflict; cite **both** paths; recommend CI as tiebreaker |
@@ -79,6 +80,7 @@ Weak signal: directory names alone—**confirm** with a file read.
 | Huge monorepo                         | Overwhelm              | Pick **one** package relevant to user task; defer rest         |
 | Submodules empty                      | Not initialized        | Flag `git submodule update`; do not assume                     |
 | Secrets in examples                   | `.env.example` vs real | Warn; never copy real secrets into output                      |
+<!-- prettier-ignore-end -->
 
 ## Cross-stack notes
 

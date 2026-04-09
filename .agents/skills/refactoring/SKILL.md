@@ -75,6 +75,7 @@ accepts.
 
 ## Failure modes and responses
 
+<!-- prettier-ignore-start -->
 | Symptom                     | Likely cause             | Response                                           |
 | --------------------------- | ------------------------ | -------------------------------------------------- |
 | Tests green but prod broken | Untested paths           | Add **coverage** for **branch**; **staging** smoke |
@@ -82,6 +83,7 @@ accepts.
 | Rename missed references    | Cross-package            | Use **IDE** rename; **grep** residual              |
 | Flaky tests after refactor  | Order dependence         | **debugging** skill; stabilize tests first         |
 | Merge conflicts             | Long-lived branch        | **Smaller** steps; **rebase** often                |
+<!-- prettier-ignore-end -->
 
 ## Cross-stack notes
 

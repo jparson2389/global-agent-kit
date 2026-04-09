@@ -72,6 +72,7 @@ Avoid “tests passed” without naming **which** command; CI and local differ.
 
 ## Failure modes and responses
 
+<!-- prettier-ignore-start -->
 | Symptom                        | Likely cause             | Response                                                       |
 | ------------------------------ | ------------------------ | -------------------------------------------------------------- |
 | Thousands of lines of failures | Cascading compile error  | Scroll to **first** compiler/type error                        |
@@ -80,6 +81,7 @@ Avoid “tests passed” without naming **which** command; CI and local differ.
 | Lint fails everywhere          | Formatter drift          | Run formatter **once** if repo standard; avoid unrelated files |
 | “No tests found”               | Wrong cwd or pattern     | Re-read README; **discovery** for layout                       |
 | Pass locally, fail in PR       | Merge base, shared state | Rebase; check **order** of migrations                          |
+<!-- prettier-ignore-end -->
 
 ## Cross-stack notes
 

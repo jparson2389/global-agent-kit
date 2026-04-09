@@ -17,6 +17,7 @@ Transform a goal, feature request, or ambiguous task into a concrete, ordered, g
 
 ## Agent delegation
 
+<!-- prettier-ignore-start -->
 | Step                             | Agent / Skill          | Input                                         | Output                                                   |
 | -------------------------------- | ---------------------- | --------------------------------------------- | -------------------------------------------------------- |
 | 1. Orient and decompose          | `agents/generalist.md` | Raw request                                   | Scoped goal, rough task breakdown, relevant file context |
@@ -24,6 +25,7 @@ Transform a goal, feature request, or ambiguous task into a concrete, ordered, g
 | 3. Challenge assumptions         | `agents/skeptic.md`    | Plan + assumption list                        | Revised assumptions, blockers, accepted risks            |
 | 4. Structural review (if needed) | `agents/architect.md`  | Plan phases that involve structural decisions | ADR or interface contract for relevant phases            |
 | 5. Finalize                      | `agents/planner.md`    | Plan + Skeptic output                         | Baselined plan with resolved or documented open items    |
+<!-- prettier-ignore-end -->
 
 Steps 3 and 4 are conditional: invoke Skeptic whenever the plan has Untested or Fragile assumptions; invoke Architect only if a phase requires a structural decision that has not yet been made.
 

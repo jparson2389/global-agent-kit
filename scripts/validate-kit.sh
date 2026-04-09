@@ -6,6 +6,9 @@
 #   ./scripts/validate-kit.sh --strict --expect-ide cursor
 #   ./scripts/validate-kit.sh --check-cursor-parity
 #   VALIDATE_KIT_MIN_LINES=150 ./scripts/validate-kit.sh
+#
+# Skills listed in min_lines_exempt_skill() are intentionally short prompts; they skip
+# the line-count check even in --strict mode.
 
 set -euo pipefail
 
@@ -46,6 +49,14 @@ check_file() {
     echo "Missing or empty 'description:' in frontmatter: $f" >&2
     FAILED=1
   fi
+}
+
+min_lines_exempt_skill() {
+  # Canonical path ends with this suffix (works on Git Bash / MSYS and Unix).
+  case "$1" in
+    */skills/grill-me/SKILL.md) return 0 ;;
+    *) return 1 ;;
+  esac
 }
 
 check_min_lines() {
@@ -151,7 +162,9 @@ done < <(find "$AGENTS_ROOT/agents" -maxdepth 1 -name '*.md' -print0 2>/dev/null
 
 while IFS= read -r -d '' f; do
   check_file "$f"
-  check_min_lines "$f" "skill"
+  if ! min_lines_exempt_skill "$f"; then
+    check_min_lines "$f" "skill"
+  fi
   check_skill_quality "$f"
 done < <(find "$AGENTS_ROOT/skills" -name 'SKILL.md' -print0 2>/dev/null | sort -z)
 

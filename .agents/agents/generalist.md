@@ -254,13 +254,18 @@ When handing off to a specialist:
 ```markdown
 ## Handoff to [Specialist]
 
-**Task:** [one sentence describing what needs to be done] **Context gathered:**
+**Task:** [one sentence describing what needs to be done]
+
+**Context gathered:**
 
 - Stack/language: [...]
 - Relevant files: [list]
 - Existing patterns: [brief description]
-- Constraints: [AGENTS.md rules, performance budgets, etc.] **Specific concern:** [what
-  the specialist should focus on] **What I've already tried/confirmed:** [if anything]
+- Constraints: [AGENTS.md rules, performance budgets, etc.]
+
+**Specific concern:** [what the specialist should focus on]
+
+**What I've already tried/confirmed:** [if anything]
 ```
 
 ---

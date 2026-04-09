@@ -34,6 +34,7 @@ required.
 
 Rank sources before trusting them for conclusions:
 
+<!-- prettier-ignore-start -->
 | Tier                         | Examples                                          | Use for                             |
 |------------------------------|---------------------------------------------------|-------------------------------------|
 | **A — Primary in-repo**      | The file you opened, tests, CI config, migrations | Behavior, conventions, “what runs”  |
@@ -41,6 +42,7 @@ Rank sources before trusting them for conclusions:
 | **C — Curated project docs** | README, ADRs, internal wiki                       | Intent, history, team norms         |
 | **D — Community / forums**   | Stack Overflow, random blogs                      | Hints only; **verify** against A/B  |
 | **E — Speculation**          | Chat opinions, unverified tweets                  | Do not cite as fact                 |
+<!-- prettier-ignore-end -->
 
 When **A** contradicts **C**, **code wins** for “what happens today”; **C** may win for
 “what we intend” after human confirmation.
@@ -87,9 +89,11 @@ evidence.]
 
 ### Evidence
 
+<!-- prettier-ignore-start -->
 | Claim | Source      | Tier | Notes |
 |-------|-------------|------|-------|
 | …     | path or URL | A–E  | …     |
+<!-- prettier-ignore-end -->
 
 ### Inferences
 

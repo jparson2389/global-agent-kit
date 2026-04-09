@@ -168,6 +168,7 @@ Apply the stopping condition defined in Phase 1:
 
 ## Severity Rubric
 
+<!-- prettier-ignore-start -->
 | Severity              | Definition                                                         | Action                                      |
 | --------------------- | ------------------------------------------------------------------ | ------------------------------------------- |
 | **P1 — Misleading**   | Name or comment actively describes the wrong behavior or concept   | Fix immediately                             |
@@ -175,6 +176,7 @@ Apply the stopping condition defined in Phase 1:
 | **P3 — Imprecise**    | Name is accurate but vague or generic where precision is available | Fix if quick; note if not                   |
 | **P4 — Inconsistent** | Deviates from project convention without apparent reason           | Fix; note if intentional                    |
 | **P5 — Cosmetic**     | Style preference with no clarity impact                            | Fix only if time permits; never block on P5 |
+<!-- prettier-ignore-end -->
 
 ---
 
@@ -332,6 +334,7 @@ conditions:
 
 ## Quick Reference: Naming Heuristics
 
+<!-- prettier-ignore-start -->
 | Signal                                    | Problem                       | Direction                                            |
 | ----------------------------------------- | ----------------------------- | ---------------------------------------------------- |
 | `data`, `info`, `obj`, `thing`            | Too generic                   | Name the domain concept                              |
@@ -341,6 +344,7 @@ conditions:
 | Name that used to be accurate             | Historical artifact           | Update to current behavior                           |
 | `temp`, `tmp`, `x`, `i` outside loops     | Lazy placeholder              | Name the purpose                                     |
 | Negated boolean: `notValid`, `isNotReady` | Double negative in conditions | Flip to positive: `isInvalid`, `isPending`           |
+<!-- prettier-ignore-end -->
 
 ---
 
