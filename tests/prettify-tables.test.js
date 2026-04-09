@@ -17,8 +17,10 @@ const { CliPrettify } = require('markdown-table-prettify');
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 
-function tmpdir() {
-  return fs.mkdtempSync(path.join(os.tmpdir(), 'prettify-tables-test-'));
+function tmpdir(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'prettify-tables-test-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  return dir;
 }
 
 function write(dir, name, content) {
@@ -90,8 +92,8 @@ test('safety guard: script must not write empty output to any file', () => {
 
 // ── integration: in-place formatting ─────────────────────────────────────────
 
-test('script formats unaligned tables in-place', () => {
-  const dir = tmpdir();
+test('script formats unaligned tables in-place', (t) => {
+  const dir = tmpdir(t);
 
   // Create a minimal git repo so git ls-files works
   execSync('git init', { cwd: dir, stdio: 'ignore' });
@@ -112,8 +114,8 @@ test('script formats unaligned tables in-place', () => {
   assert.ok(result.includes('a much longer value'), 'Table content must be preserved');
 });
 
-test('script --check exits 1 when file needs formatting', () => {
-  const dir = tmpdir();
+test('script --check exits 1 when file needs formatting', (t) => {
+  const dir = tmpdir(t);
 
   execSync('git init', { cwd: dir, stdio: 'ignore' });
   execSync('git config user.email "test@test.com"', { cwd: dir, stdio: 'ignore' });
@@ -138,8 +140,8 @@ test('script --check exits 1 when file needs formatting', () => {
   assert.ok(threw, '--check should exit with code 1 when formatting is needed');
 });
 
-test('script --check exits 0 when all files are already formatted', () => {
-  const dir = tmpdir();
+test('script --check exits 0 when all files are already formatted', (t) => {
+  const dir = tmpdir(t);
 
   execSync('git init', { cwd: dir, stdio: 'ignore' });
   execSync('git config user.email "test@test.com"', { cwd: dir, stdio: 'ignore' });
