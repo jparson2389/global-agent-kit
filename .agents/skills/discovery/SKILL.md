@@ -74,7 +74,7 @@ Weak signal: directory names alone—**confirm** with a file read.
 
 <!-- prettier-ignore-start -->
 | Symptom                               | Likely cause           | Response                                                       |
-| ------------------------------------- | ---------------------- | -------------------------------------------------------------- |
+|---------------------------------------|------------------------|----------------------------------------------------------------|
 | Multiple conflicting run instructions | Doc drift              | Note conflict; cite **both** paths; recommend CI as tiebreaker |
 | No tests obvious                      | Custom scripts         | Search `scripts/`, `test/`, CI for `pytest`, `jest`, `go test` |
 | Huge monorepo                         | Overwhelm              | Pick **one** package relevant to user task; defer rest         |

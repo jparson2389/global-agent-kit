@@ -19,7 +19,7 @@ Confirm that a piece of work is genuinely ready to merge or release — not just
 
 <!-- prettier-ignore-start -->
 | Step                                    | Agent                         | Input                                                | Output                                          |
-| --------------------------------------- | ----------------------------- | ---------------------------------------------------- | ----------------------------------------------- |
+|-----------------------------------------|-------------------------------|------------------------------------------------------|-------------------------------------------------|
 | 1. Completion verification              | `agents/auditor.md`           | Acceptance criteria, task list, or release checklist | Per-item verified / unverified / dropped status |
 | 2. Final review (if not already done)   | `agents/reviewer.md`          | Changed files                                        | Any blocking quality issues                     |
 | 3. Security check                       | `agents/security-reviewer.md` | Changed files (security-relevant paths)              | Secrets, authz, and logging sign-off            |

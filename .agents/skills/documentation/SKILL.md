@@ -75,7 +75,7 @@ confuses readers.
 
 <!-- prettier-ignore-start -->
 | Symptom              | Likely cause           | Response                                            |
-| -------------------- | ---------------------- | --------------------------------------------------- |
+|----------------------|------------------------|-----------------------------------------------------|
 | Docs contradict code | Drift                  | Fix doc **or** file issue; cite **source of truth** |
 | Wall of text         | No structure           | Add **headings**, **tables**, **toc** if long       |
 | Examples don’t run   | Wrong cwd / OS         | State **cwd**; **Windows** vs **Unix** notes        |

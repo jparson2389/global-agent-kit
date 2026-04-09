@@ -20,7 +20,7 @@ Run the right validation checks in the right order to establish confidence in th
 
 <!-- prettier-ignore-start -->
 | Step                    | Agent / Skill                      | Input                         | Output                                      |
-| ----------------------- | ---------------------------------- | ----------------------------- | ------------------------------------------- |
+|-------------------------|------------------------------------|-------------------------------|---------------------------------------------|
 | 1. Identify test scope  | `agents/generalist.md` (if needed) | Changed files                 | Which test suites and commands are relevant |
 | 2. Run and interpret    | `skills/testing/SKILL.md`          | Test commands + changed files | Pass/fail results, failure analysis         |
 | 3. Diagnose failures    | `agents/debugger.md`               | Failing test + error output   | Root cause hypothesis                       |

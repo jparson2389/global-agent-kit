@@ -325,7 +325,7 @@ been over this." **Skeptic Action:**
 
 <!-- prettier-ignore-start -->
 | Class          | Definition                                                  | Default Action                                   |
-| -------------- | ----------------------------------------------------------- | ------------------------------------------------ |
+|----------------|-------------------------------------------------------------|--------------------------------------------------|
 | **Validated**  | Tested with data, experiment, or direct observation         | None required; document the evidence             |
 | **Reasonable** | Widely held, contextually appropriate, low leverage         | Note; revisit if context changes                 |
 | **Untested**   | Believed true; no evidence gathered                         | Identify cheapest validation; assign owner       |

@@ -32,7 +32,7 @@ Climb in order; do not skip rungs without recording **why**.
 
 <!-- prettier-ignore-start -->
 | Step                      | Goal                                                    | Output                        |
-| ------------------------- | ------------------------------------------------------- | ----------------------------- |
+|---------------------------|---------------------------------------------------------|-------------------------------|
 | **R1 — Observe**          | Capture exact **error**, **timestamp**, **environment** | Log snippet, test name, stack |
 | **R2 — Repeat**           | Same failure **twice**                                  | Confirms not transient        |
 | **R3 — Minimize input**   | Smallest **data** / **steps**                           | Minimal repro case            |
@@ -49,10 +49,10 @@ If **R4** shows **only prod**, use **safe** logging and **staging**—do not
 Maintain a small table; update as you learn:
 
 <!-- prettier-ignore-start -->
-| ID  | Hypothesis                      | P(rough) | Would show as… | Falsify with…        | Status |
-| --- | ------------------------------- | -------- | -------------- | -------------------- | ------ |
-| H1  | e.g. Null pointer on empty list | 40%      | NPE at line L  | Unit test with `[]`  | open   |
-| H2  | e.g. Race in async cleanup      | 25%      | Flaky 1/20     | Stress test, `-race` | open   |
+| ID | Hypothesis                      | P(rough) | Would show as… | Falsify with…        | Status |
+|----|---------------------------------|----------|----------------|----------------------|--------|
+| H1 | e.g. Null pointer on empty list | 40%      | NPE at line L  | Unit test with `[]`  | open   |
+| H2 | e.g. Race in async cleanup      | 25%      | Flaky 1/20     | Stress test, `-race` | open   |
 <!-- prettier-ignore-end -->
 
 **Rules:**

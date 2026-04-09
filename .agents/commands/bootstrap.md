@@ -20,7 +20,7 @@ Orient to a new or unfamiliar repository — understand its structure, conventio
 
 <!-- prettier-ignore-start -->
 | Step                                | Agent                  | Input                         | Output                                                |
-| ----------------------------------- | ---------------------- | ----------------------------- | ----------------------------------------------------- |
+|-------------------------------------|------------------------|-------------------------------|-------------------------------------------------------|
 | 1. Structural orientation           | `agents/generalist.md` | Repo root                     | Stack, entry points, directory map, key conventions   |
 | 2. Deep research (if needed)        | `agents/researcher.md` | Specific unknowns from step 1 | Evidence on architecture, design decisions, or domain |
 | 3. Risk scan (for significant work) | `agents/helicopter.md` | Repo + planned work           | Big-picture risks, known debt, blind spots            |

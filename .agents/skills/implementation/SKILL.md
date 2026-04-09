@@ -87,7 +87,7 @@ acceptable substitute** (e.g. static review + partial tests), never silent omiss
 
 <!-- prettier-ignore-start -->
 | Symptom                              | Likely cause        | Response                                                     |
-| ------------------------------------ | ------------------- | ------------------------------------------------------------ |
+|--------------------------------------|---------------------|--------------------------------------------------------------|
 | Diff balloons across unrelated files | Scope creep         | Revert unrelated hunks; split follow-up tasks                |
 | Tests pass locally, fail in CI       | Env, timing, OS     | Reproduce CI matrix or read logs; use **debugging**          |
 | “Works” but behavior wrong           | Missing requirement | Add characterization test; re-read user goal                 |

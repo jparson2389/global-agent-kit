@@ -34,7 +34,7 @@ Use these labels consistently in the **Findings** section:
 
 <!-- prettier-ignore-start -->
 | Level            | Meaning                                                                      | Typical examples                                       | Merge?                                  |
-| ---------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------- |
+|------------------|------------------------------------------------------------------------------|--------------------------------------------------------|-----------------------------------------|
 | **S0 — Blocker** | Data loss, security hole, broken prod path, legal/compliance violation       | Missing authz, secret in repo, migration destroys data | **No**                                  |
 | **S1 — High**    | Correctness bug, race, broken contract, severe perf regression               | Wrong default, API break without version bump          | **No** until fixed                      |
 | **S2 — Medium**  | Maintainability, missing tests for **nontrivial** logic, error handling gaps | No test for edge case; leaky abstraction               | **Fix** or **ticket** with owner        |

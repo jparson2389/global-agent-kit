@@ -170,7 +170,7 @@ Apply the stopping condition defined in Phase 1:
 
 <!-- prettier-ignore-start -->
 | Severity              | Definition                                                         | Action                                      |
-| --------------------- | ------------------------------------------------------------------ | ------------------------------------------- |
+|-----------------------|--------------------------------------------------------------------|---------------------------------------------|
 | **P1 — Misleading**   | Name or comment actively describes the wrong behavior or concept   | Fix immediately                             |
 | **P2 — Confusing**    | Name or comment is ambiguous or likely to be misread               | Fix in this pass                            |
 | **P3 — Imprecise**    | Name is accurate but vague or generic where precision is available | Fix if quick; note if not                   |
@@ -336,7 +336,7 @@ conditions:
 
 <!-- prettier-ignore-start -->
 | Signal                                    | Problem                       | Direction                                            |
-| ----------------------------------------- | ----------------------------- | ---------------------------------------------------- |
+|-------------------------------------------|-------------------------------|------------------------------------------------------|
 | `data`, `info`, `obj`, `thing`            | Too generic                   | Name the domain concept                              |
 | `doStuff()`, `handle()`, `process()`      | No verb precision             | Name the specific action                             |
 | Boolean named `flag`, `check`, `status`   | Ambiguous truth               | Name what `true` means: `isExpired`, `hasPermission` |

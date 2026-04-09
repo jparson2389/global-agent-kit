@@ -19,7 +19,7 @@ Transform a goal, feature request, or ambiguous task into a concrete, ordered, g
 
 <!-- prettier-ignore-start -->
 | Step                             | Agent / Skill          | Input                                         | Output                                                   |
-| -------------------------------- | ---------------------- | --------------------------------------------- | -------------------------------------------------------- |
+|----------------------------------|------------------------|-----------------------------------------------|----------------------------------------------------------|
 | 1. Orient and decompose          | `agents/generalist.md` | Raw request                                   | Scoped goal, rough task breakdown, relevant file context |
 | 2. Produce execution plan        | `agents/planner.md`    | Scoped goal + constraints                     | Ordered phases, gates, assumptions list, open questions  |
 | 3. Challenge assumptions         | `agents/skeptic.md`    | Plan + assumption list                        | Revised assumptions, blockers, accepted risks            |

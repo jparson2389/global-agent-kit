@@ -80,7 +80,7 @@ Plans that skip (3) tend to fail in the middle; plans that skip (5) fail in prod
 
 <!-- prettier-ignore-start -->
 | Symptom                            | Likely cause          | Response                                       |
-| ---------------------------------- | --------------------- | ---------------------------------------------- |
+|------------------------------------|-----------------------|------------------------------------------------|
 | Tasks too large (“implement auth”) | Missing decomposition | Break into verifiable slices                   |
 | No owner for decisions             | Ambiguous roles       | Add **Decision:** lines or ask user            |
 | Verification is vague (“works”)    | Untestable criteria   | Replace with command, test name, or observable |

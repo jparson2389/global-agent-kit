@@ -4,13 +4,15 @@ This folder is a **portable kit** of markdown instructions for AI-assisted devel
 
 ## What each directory is for
 
+<!-- prettier-ignore-start -->
 | Directory    | Role                                                                                                                             |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|
 | `agents/`    | Personas: when to use them, how they behave, what they avoid. Use for routing and tone, not for duplicating every rule.          |
 | `skills/`    | Focused procedures (often `SKILL.md` per skill) with steps and expected outputs. Load when the task matches the skill's trigger. |
 | `rules/`     | Stable standards (safety, code quality, output format). Treat as always-on unless the product overrides them in the target repo. |
 | `commands/`  | Named playbooks (plan, build, ship) for repeatable multi-step actions.                                                           |
 | `templates/` | Patterns for **new** agent, skill, rule, or command files so additions stay consistent.                                          |
+<!-- prettier-ignore-end -->
 
 ## Suggested read order (for an AI)
 
@@ -65,12 +67,14 @@ Example: the **Debugger** agent invokes the `skills/debugging/SKILL.md` for the 
 
 Some tasks benefit from explicit composition:
 
+<!-- prettier-ignore-start -->
 | Pattern               | Example                                                   |
-| --------------------- | --------------------------------------------------------- |
+|-----------------------|-----------------------------------------------------------|
 | Agent → Skill         | Debugger invokes debugging skill for repro ladder         |
 | Agent → Agent         | Planner hands plan to Skeptic before baselining           |
 | Agent → Skill → Agent | Generalist uses discovery skill, then routes to Architect |
 | Parallel agents       | Helicopter + Skeptic run simultaneously on a large plan   |
+<!-- prettier-ignore-end -->
 
 Skills can also name which agents they compose with. Look for **Composes with** sections in `SKILL.md` files.
 
@@ -130,14 +134,16 @@ This fictional pass checks that **agents**, **skills**, and **handoffs** connect
 
 **Situation:** A test passes locally but fails intermittently on CI.
 
+<!-- prettier-ignore-start -->
 | Step | Kit artifact                                                                  | Role                                                                                                               |
-| ---- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+|------|-------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
 | 1    | [`agents/debugger.md`](../.agents/agents/debugger.md)                         | **Debugger** owns diagnosis: repro ladder, hypothesis matrix, when to escalate.                                    |
 | 2    | [`skills/testing/SKILL.md`](../.agents/skills/testing/SKILL.md)               | Find authoritative test/lint commands (README, CI YAML); run the **narrowest** scope; capture the **first** error. |
 | 3    | [`skills/debugging/SKILL.md`](../.agents/skills/debugging/SKILL.md)           | Follow the **flaky** branch: stress the single test, rule out shared state / time / parallelism.                   |
 | 4    | [`skills/implementation/SKILL.md`](../.agents/skills/implementation/SKILL.md) | Minimal fix (deterministic wait, isolated fixtures, race fix).                                                     |
 | 5    | [`agents/reviewer.md`](../.agents/agents/reviewer.md)                         | Review diff; apply **severity** rubric; invoke **Security Reviewer** only if auth/logging/secrets changed.         |
 | 6    | [`skills/release/SKILL.md`](../.agents/skills/release/SKILL.md)               | If the fix ships with flags, migrations, or user-visible behavior, confirm notes and rollback story.               |
+<!-- prettier-ignore-end -->
 
 **Escalations (only if needed):**
 

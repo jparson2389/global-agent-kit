@@ -1,7 +1,8 @@
 # **Master Matrix: IDE × Agent Configuration Standards**
 
+<!-- prettier-ignore-start -->
 | IDE                  | Agent             | Compatibility | Evidence Class       | User-level Path (Win/Mac/Lin)            | Project-level Path | Agent File Naming | Plan File Naming      | Skill File Naming | Symlink Status      |
-| :------------------- | :---------------- | :------------ | :------------------- | :--------------------------------------- | :----------------- | :---------------- | :-------------------- | :---------------- | :------------------ |
+|:---------------------|:------------------|:--------------|:---------------------|:-----------------------------------------|:-------------------|:------------------|:----------------------|:------------------|:--------------------|
 | **VS Code**          | **Codex**         | Supported     | Official Docs        | %USERPROFILE%\\.codex\\ / \~/.codex/     | .codex/            | none documented   | PLAN.md 1             | SKILL.md          | Supported           |
 | **VS Code**          | **Copilot**       | Supported     | Official Docs        | %USERPROFILE%\\.copilot\\ / \~/.copilot/ | .github/           | \*.agent.md 2     | \*.instructions.md 4  | SKILL.md          | Partially Supported |
 | **VS Code**          | **Claude**        | Supported     | Official Docs        | %USERPROFILE%\\.claude\\ / \~/.claude/   | .claude/           | \*.md             | \*.md                 | SKILL.md          | Supported           |
@@ -42,6 +43,7 @@
 | **Windsurf**         | **Claude**        | Supported     | Official Docs        | none documented / \~/.codeium/           | .windsurf/         | none documented   | none documented       | SKILL.md          | Supported           |
 | **Windsurf**         | **Gemini**        | Supported     | Official Docs        | none documented / \~/.codeium/           | .windsurf/         | none documented   | none documented       | SKILL.md          | Supported           |
 | **Windsurf**         | **Cursor**        | Unsupported   | Community Report     | not applicable                           | not applicable     | not applicable    | not applicable        | not applicable    | not applicable      |
+<!-- prettier-ignore-end -->
 
 ---
 

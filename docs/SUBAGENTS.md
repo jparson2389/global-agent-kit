@@ -30,8 +30,9 @@ Apply this decision sequence:
 
 ## Full routing table
 
+<!-- prettier-ignore-start -->
 | Agent                        | File                                         | Invoke when…                                                               | Do NOT use when…                                                         |
-| ---------------------------- | -------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+|------------------------------|----------------------------------------------|----------------------------------------------------------------------------|--------------------------------------------------------------------------|
 | **Generalist**               | `.agents/agents/generalist.md`               | Task spans domains; needs orientation; no clear specialist fit             | Deep specialist work is clearly needed — route directly instead          |
 | **Planner**                  | `.agents/agents/planner.md`                  | Multi-step work needs ordered, gated plan before execution                 | The task is a single, obvious step — just do it                          |
 | **Architect**                | `.agents/agents/architect.md`                | Structural decisions, boundary design, interface contracts, tradeoffs      | Implementation details within an already-defined structure               |
@@ -47,6 +48,7 @@ Apply this decision sequence:
 | **Perfectionist**            | `.agents/agents/perfectionist.md`            | Working, reviewed code needs craft polish                                  | Functionality is not yet confirmed — polish after it works               |
 | **Helicopter**               | `.agents/agents/helicopter.md`               | Big-picture risk scan; cross-team dependency audit; strategic misalignment | Deep investigation of a specific issue — that is a specialist's job      |
 | **Auditor**                  | `.agents/agents/auditor.md`                  | Verify claims against an explicit artifact (plan, checklist, ticket)       | No artifact exists — Auditor will ask for one before proceeding          |
+<!-- prettier-ignore-end -->
 
 ---
 

@@ -81,7 +81,7 @@ second request) before editing.
 
 <!-- prettier-ignore-start -->
 | Symptom                        | Likely cause               | Response                                                         |
-| ------------------------------ | -------------------------- | ---------------------------------------------------------------- |
+|--------------------------------|----------------------------|------------------------------------------------------------------|
 | Fix “works” but test still red | Wrong test or wrong fix    | Re-read assertion; ensure test matches user intent               |
 | Cannot reproduce locally       | Env, data, timing          | Match CI matrix, seed, time zone, feature flags                  |
 | Flaky pass/fail                | Race, shared state, async  | **testing** skill for isolation; deterministic waits; quarantine |
@@ -172,11 +172,11 @@ debugging/
 ## Hypothesis matrix (template)
 
 <!-- prettier-ignore-start -->
-| #   | Hypothesis             | Would show as…         | Falsify with…         |
-| --- | ---------------------- | ---------------------- | --------------------- |
-| 1   | Wrong input validation | 4xx on edge payload    | Minimal repro request |
-| 2   | Regression in dep      | Passes on lockfile pin | Diff lockfile test    |
-| 3   | Race in async          | Rare failure           | Stress test, `-race`  |
+| # | Hypothesis             | Would show as…         | Falsify with…         |
+|---|------------------------|------------------------|-----------------------|
+| 1 | Wrong input validation | 4xx on edge payload    | Minimal repro request |
+| 2 | Regression in dep      | Passes on lockfile pin | Diff lockfile test    |
+| 3 | Race in async          | Rare failure           | Stress test, `-race`  |
 <!-- prettier-ignore-end -->
 
 Update the matrix as you learn; delete rows when falsified.

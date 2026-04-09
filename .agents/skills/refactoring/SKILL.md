@@ -77,7 +77,7 @@ accepts.
 
 <!-- prettier-ignore-start -->
 | Symptom                     | Likely cause             | Response                                           |
-| --------------------------- | ------------------------ | -------------------------------------------------- |
+|-----------------------------|--------------------------|----------------------------------------------------|
 | Tests green but prod broken | Untested paths           | Add **coverage** for **branch**; **staging** smoke |
 | Huge diff                   | Mixed refactor + feature | **Split PR**; **revert** scope                     |
 | Rename missed references    | Cross-package            | Use **IDE** rename; **grep** residual              |

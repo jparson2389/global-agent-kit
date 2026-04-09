@@ -9,9 +9,12 @@
         "lint:md:fix": "markdownlint-cli2 --fix --no-globs \".agents/**/*.md\" \".cursor/agents/**/*.md\" \".cursor/skills/**/*.md\" \".cursor/rules/**/*.md\" \".claude/skills/**/*.md\" \".codex/**/*.md\" && markdownlint-cli2 --fix --no-globs --config .markdownlint.handbook.jsonc \"*.md\" \"docs/**/*.md\" \"tasks/**/*.md\"",
         "format:md": "prettier --no-error-on-unmatched-pattern --write \"*.md\" \"docs/**/*.md\" \"tasks/**/*.md\" \".agents/**/*.md\" \".cursor/agents/**/*.md\" \".cursor/skills/**/*.md\" \".cursor/rules/**/*.md\" \".claude/skills/**/*.md\" \".codex/**/*.md\"",
         "check:md": "npm run check:md:prettier && npm run lint:md",
-        "check:md:prettier": "prettier --no-error-on-unmatched-pattern --check \"*.md\" \"docs/**/*.md\" \"tasks/**/*.md\" \".agents/**/*.md\" \".cursor/agents/**/*.md\" \".cursor/skills/**/*.md\" \".cursor/rules/**/*.md\" \".claude/skills/**/*.md\" \".codex/**/*.md\""
+        "check:md:prettier": "prettier --no-error-on-unmatched-pattern --check \"*.md\" \"docs/**/*.md\" \"tasks/**/*.md\" \".agents/**/*.md\" \".cursor/agents/**/*.md\" \".cursor/skills/**/*.md\" \".cursor/rules/**/*.md\" \".claude/skills/**/*.md\" \".codex/**/*.md\"",
+        "prettify:tables": "node scripts/prettify-tables.js",
+        "check:tables": "node scripts/prettify-tables.js --check"
     },
     "devDependencies": {
+        "markdown-table-prettify": "^3.7.0",
         "markdownlint-cli2": "^0.22.0",
         "prettier": "^3.8.1"
     }

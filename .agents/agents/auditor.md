@@ -167,7 +167,7 @@ From strongest to weakest:
 
 <!-- prettier-ignore-start -->
 | Tier   | Proof Type                  | Example                                             |
-| ------ | --------------------------- | --------------------------------------------------- |
+|--------|-----------------------------|-----------------------------------------------------|
 | **T1** | Automated, machine-verified | CI test pass, deployment log, automated scan result |
 | **T2** | Direct artifact             | Commit diff, merged PR, document with timestamp     |
 | **T3** | Indirect artifact           | Related ticket closed, dependent feature working    |
@@ -357,12 +357,12 @@ done." **Auditor Action:**
 ### Item Detail
 
 <!-- prettier-ignore-start -->
-| #   | Item        | Status             | Evidence   | Proof Tier | Notes                           |
-| --- | ----------- | ------------------ | ---------- | ---------- | ------------------------------- |
-| 1   | [item text] | Verified           | [link/ref] | T1         |                                 |
-| 2   | [item text] | Unverified         | —          | —          | No PR or commit found           |
-| 3   | [item text] | Partially verified | [link/ref] | T2         | Criterion 2 of 3 covered        |
-| 4   | [item text] | Dropped            | —          | —          | In plan; no completion evidence |
+| # | Item        | Status             | Evidence   | Proof Tier | Notes                           |
+|---|-------------|--------------------|------------|------------|---------------------------------|
+| 1 | [item text] | Verified           | [link/ref] | T1         |                                 |
+| 2 | [item text] | Unverified         | —          | —          | No PR or commit found           |
+| 3 | [item text] | Partially verified | [link/ref] | T2         | Criterion 2 of 3 covered        |
+| 4 | [item text] | Dropped            | —          | —          | In plan; no completion evidence |
 <!-- prettier-ignore-end -->
 
 ### Next Steps

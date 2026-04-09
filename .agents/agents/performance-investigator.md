@@ -74,7 +74,7 @@ For each symptom, maintain explicit hypotheses and falsification steps:
 
 <!-- prettier-ignore-start -->
 | Hypothesis          | Likely if…                              | Falsify with…                       |
-| ------------------- | --------------------------------------- | ----------------------------------- |
+|---------------------|-----------------------------------------|-------------------------------------|
 | N+1 queries         | DB time dominates; many similar queries | Query log, ORM debug, explain plans |
 | Missing index       | Full scans; growing latency with rows   | DB stats, slow query analysis       |
 | Lock contention     | CPU moderate but throughput collapses   | Contention profiles, thread dumps   |

@@ -14,12 +14,14 @@ Each run creates or updates **`AGENTS.kit-stub.md` at the target repo root** (no
 
 ## Concepts
 
+<!-- prettier-ignore-start -->
 | Term           | Meaning                                                                                                                                                |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Kit mode**   | `--mode` / `-Mode`: how **`TARGET/.agents/`** is created—**copy** (default) or **symlink** to this kit’s `.agents/`.                                   |
 | **IDE mode**   | `--ide-mode` / `-IdeMode`: how **projected** vendor folders (e.g. `.cursor/skills/`) are created—**copy** (default) or **symlink** back to `.agents/`. |
 | **Dry run**    | No directories created, no files written, no symlinks—safe preview.                                                                                    |
 | **Projection** | Copy or link from `.agents/rules` and `.agents/skills` into paths like `.cursor/rules` and `.cursor/skills` per IDE.                                   |
+<!-- prettier-ignore-end -->
 
 Re-run the installer with the same flags to **refresh** copy-based projections after kit updates.
 
@@ -45,8 +47,9 @@ cd path\to\global-agent-kit
 
 ### Parameters (summary)
 
+<!-- prettier-ignore-start -->
 | Parameter        | Meaning                                                                                                                                                                         |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `-Target`        | Destination repo root (required).                                                                                                                                               |
 | `-Mode`          | `Copy` or `Symlink` for **`TARGET/.agents/`** (default `Copy`).                                                                                                                 |
 | `-IdeMode`       | `Copy` or `Symlink` for **projected** `.cursor/`, `.claude/`, etc. (default `Copy`).                                                                                            |
@@ -56,6 +59,7 @@ cd path\to\global-agent-kit
 | `-DryRun`        | Print actions only; **no** mkdir, copy, or symlink.                                                                                                                             |
 | `-Force`         | Overwrite existing kit/projection/stub.                                                                                                                                         |
 | `-WithDocs`      | Copy `docs/` and root `AGENTS.md` / `README.md` to **target root**.                                                                                                             |
+<!-- prettier-ignore-end -->
 
 ## Bash
 
@@ -74,9 +78,11 @@ Git Bash on Windows accepts both **`/z/...`** and **`Z:/...`**-style `--target` 
 
 ### Environment (non-interactive)
 
+<!-- prettier-ignore-start -->
 | Variable               | Purpose                                                            |
-| ---------------------- | ------------------------------------------------------------------ |
+|------------------------|--------------------------------------------------------------------|
 | `GLOBAL_AGENT_KIT_IDE` | Default IDE when `--ide` is omitted and `--no-interactive` is set. |
+<!-- prettier-ignore-end -->
 
 ## Validate this kit (development)
 

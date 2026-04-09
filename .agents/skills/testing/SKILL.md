@@ -74,7 +74,7 @@ Avoid “tests passed” without naming **which** command; CI and local differ.
 
 <!-- prettier-ignore-start -->
 | Symptom                        | Likely cause             | Response                                                       |
-| ------------------------------ | ------------------------ | -------------------------------------------------------------- |
+|--------------------------------|--------------------------|----------------------------------------------------------------|
 | Thousands of lines of failures | Cascading compile error  | Scroll to **first** compiler/type error                        |
 | Only CI fails                  | Env, flake, parallelism  | Reproduce job container or matrix                              |
 | Timeout in CI                  | Slow suite, deadlocks    | Split job, mark slow tests, **debugging**                      |

@@ -41,8 +41,9 @@ global-agent-kit/
 
 ## Module Table
 
+<!-- prettier-ignore-start -->
 | Module             | Path                                           | Description                                                                            | Primary Dependencies                   |
-| ------------------ | ---------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------- |
+|--------------------|------------------------------------------------|----------------------------------------------------------------------------------------|----------------------------------------|
 | **Portable Kit**   | `.agents/`                                     | The distributable tree; installed verbatim into `TARGET/.agents/`                      | None                                   |
 | **Agent Personas** | `.agents/agents/*.md`                          | 15 role-specific agents (Planner, Debugger, Architect, etc.)                           | Invokes Skills; routes to other Agents |
 | **Skills**         | `.agents/skills/*/SKILL.md`                    | Step-by-step procedures for recurring task classes                                     | Composed by Agents; references Rules   |
@@ -53,13 +54,15 @@ global-agent-kit/
 | **Validator**      | `scripts/validate-kit.sh` / `validate-kit.ps1` | Checks frontmatter, ≥200-line minimum, skill quality hints                             | Reads `.agents/`                       |
 | **Handbook**       | `docs/*.md`                                    | Reference documentation; not auto-loaded by IDEs                                       | —                                      |
 | **AGENTS.md**      | root                                           | Auto-loaded by AI tools; quick-start index + routing table                             | Refers to all `.agents/` files         |
+<!-- prettier-ignore-end -->
 
 ---
 
 ## Agent Roster (`.agents/agents/`)
 
+<!-- prettier-ignore-start -->
 | Agent                    | When to Invoke                                   |
-| ------------------------ | ------------------------------------------------ |
+|--------------------------|--------------------------------------------------|
 | Generalist               | Task spans domains or needs orientation          |
 | Planner                  | Multi-step work needs an ordered execution plan  |
 | Architect                | Structural decisions, boundary design, tradeoffs |
@@ -75,11 +78,13 @@ global-agent-kit/
 | Perfectionist            | Craft polish on working, reviewed code           |
 | Helicopter               | Big-picture risk scan across teams/systems       |
 | Auditor                  | Verify completion claims against an artifact     |
+<!-- prettier-ignore-end -->
 
 ## Skill Roster (`.agents/skills/`)
 
+<!-- prettier-ignore-start -->
 | Skill                     | Trigger                                                         |
-| ------------------------- | --------------------------------------------------------------- |
+|---------------------------|-----------------------------------------------------------------|
 | `debugging/SKILL.md`      | Systematic bug reproduction and root cause                      |
 | `discovery/SKILL.md`      | Codebase orientation before a task                              |
 | `documentation/SKILL.md`  | Writing or updating docs                                        |
@@ -88,6 +93,7 @@ global-agent-kit/
 | `refactoring/SKILL.md`    | Restructuring code without changing behavior                    |
 | `release/SKILL.md`        | Flags, migrations, rollback for a ship                          |
 | `testing/SKILL.md`        | Finding authoritative test commands and running narrowest scope |
+<!-- prettier-ignore-end -->
 
 ---
 
@@ -134,8 +140,9 @@ scripts/install.sh --target <repo> [--ide cursor|claude|copilot|…]
 
 ## IDE Integration Matrix (summary)
 
+<!-- prettier-ignore-start -->
 | IDE            | Skills projected to                    | Rules projected to |
-| -------------- | -------------------------------------- | ------------------ |
+|----------------|----------------------------------------|--------------------|
 | Cursor         | `.cursor/skills/`                      | `.cursor/rules/`   |
 | Claude Code    | `.claude/skills/`                      | —                  |
 | GitHub Copilot | `.github/skills/`                      | —                  |
@@ -144,5 +151,6 @@ scripts/install.sh --target <repo> [--ide cursor|claude|copilot|…]
 | OpenCode       | `.opencode/skills/`                    | —                  |
 | Antigravity    | `.agent/skills/`                       | —                  |
 | Codex          | `.agents/skills/` (canonical, no copy) | —                  |
+<!-- prettier-ignore-end -->
 
 ---

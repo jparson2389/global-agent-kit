@@ -1,7 +1,6 @@
 # IDE Agent/Subagent Format Research
 
 **Purpose:** Auditable, live-fetched research for agent file format requirements per tool. Used to determine which `--ide` targets in the installer should project agent files and in what format.
-
 **Fetched:** 2026-04-06
 **Method:** Context7 MCP + WebFetch on official documentation URLs
 **Reviewer:** [You — please check URLs and flag any that 404 or contradict your own testing]
@@ -104,19 +103,22 @@
 
 - <https://opencode.ai/docs/agents/> — 200 OK
 - <https://opencode.ai/docs/config/> — 200 OK
-  **Confidence: HIGH**
-    <!-- prettier-ignore-start -->
-    | Field                | Finding                                                                                                             | Quote / Note                                                  |
-    | -------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-    | Project agent path   | `.opencode/agents/`                                                                                                 | Confirmed from official docs                                  |
-    | Global path          | `~/.config/opencode/agents/`                                                                                        | Confirmed                                                     |
-    | File naming          | `{name}.md`                                                                                                         | "The markdown file name becomes the agent name" — exact quote |
-    | Required frontmatter | `description`                                                                                                       | Required per docs                                             |
-    | Optional frontmatter | `mode` (primary/subagent/all), `model`, `temperature`, `permission` (edit/bash/webfetch), `tools` (write/edit/bash) | From official docs                                            |
-    | Symlink              | **Not documented**                                                                                                  | No mention in fetched content                                 |
-    | Fallback paths       | `.claude/skills/` and `.agents/skills/` scanned for skills                                                          | Noted in docs as fallback                                     |
-    <!-- prettier-ignore-end -->
-    **Installer decision:** Project `.agents/agents/*.md` → `.opencode/agents/` using copy or symlink.
+
+**Confidence: HIGH**
+
+<!-- prettier-ignore-start -->
+| Field                | Finding                                                                                                             | Quote / Note                                                  |
+|----------------------|---------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|
+| Project agent path   | `.opencode/agents/`                                                                                                 | Confirmed from official docs                                  |
+| Global path          | `~/.config/opencode/agents/`                                                                                        | Confirmed                                                     |
+| File naming          | `{name}.md`                                                                                                         | "The markdown file name becomes the agent name" — exact quote |
+| Required frontmatter | `description`                                                                                                       | Required per docs                                             |
+| Optional frontmatter | `mode` (primary/subagent/all), `model`, `temperature`, `permission` (edit/bash/webfetch), `tools` (write/edit/bash) | From official docs                                            |
+| Symlink              | **Not documented**                                                                                                  | No mention in fetched content                                 |
+| Fallback paths       | `.claude/skills/` and `.agents/skills/` scanned for skills                                                          | Noted in docs as fallback                                     |
+<!-- prettier-ignore-end -->
+
+**Installer decision:** Project `.agents/agents/*.md` → `.opencode/agents/` using copy or symlink.
 
 ---
 
@@ -126,18 +128,21 @@
 
 - <https://docs.windsurf.com/windsurf/cascade/agents-md> — 200 OK
 - <https://docs.windsurf.com/windsurf/cascade/skills> — 200 OK
-  **Confidence: HIGH**
-    <!-- prettier-ignore-start -->
-    | Field                      | Finding                                        | Quote / Note                                                                                                                                         |
-    | -------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-    | Agent file format          | **AGENTS.md** — plain markdown, no frontmatter | "Simply create a file named `AGENTS.md` or `agents.md` in the desired directory. The file uses plain markdown with no special frontmatter required." |
-    | Placement                  | Root (global) or any subdirectory (scoped)     | Root AGENTS.md applies universally; subdirectory AGENTS.md applies to that directory's files only                                                    |
-    | Per-agent files            | **Not supported**                              | Windsurf does not use individual per-agent `.md` files; all context lives in AGENTS.md                                                               |
-    | Skill path                 | `.windsurf/skills/{skill-name}/SKILL.md`       | Confirmed                                                                                                                                            |
-    | Skill required frontmatter | `name`, `description`                          | Explicit in docs                                                                                                                                     |
-    | Symlink                    | **Not documented**                             | No mention in fetched content                                                                                                                        |
-    <!-- prettier-ignore-end -->
-    **Installer decision:** **No agent file projection.** Windsurf's instruction model is AGENTS.md at repo root — already the canonical kit artifact. Individual agent files from `.agents/agents/` cannot be projected in any meaningful way for Windsurf.
+
+**Confidence: HIGH**
+
+<!-- prettier-ignore-start -->
+| Field                      | Finding                                        | Quote / Note                                                                                                                                         |
+|----------------------------|------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Agent file format          | **AGENTS.md** — plain markdown, no frontmatter | "Simply create a file named `AGENTS.md` or `agents.md` in the desired directory. The file uses plain markdown with no special frontmatter required." |
+| Placement                  | Root (global) or any subdirectory (scoped)     | Root AGENTS.md applies universally; subdirectory AGENTS.md applies to that directory's files only                                                    |
+| Per-agent files            | **Not supported**                              | Windsurf does not use individual per-agent `.md` files; all context lives in AGENTS.md                                                               |
+| Skill path                 | `.windsurf/skills/{skill-name}/SKILL.md`       | Confirmed                                                                                                                                            |
+| Skill required frontmatter | `name`, `description`                          | Explicit in docs                                                                                                                                     |
+| Symlink                    | **Not documented**                             | No mention in fetched content                                                                                                                        |
+<!-- prettier-ignore-end -->
+
+**Installer decision:** **No agent file projection.** Windsurf's instruction model is AGENTS.md at repo root — already the canonical kit artifact. Individual agent files from `.agents/agents/` cannot be projected in any meaningful way for Windsurf.
 
 ---
 
@@ -215,9 +220,8 @@ Optional keys include `nickname_candidates`, `model`, `model_reasoning_effort`, 
 ## Summary table
 
 <!-- prettier-ignore-start -->
-
 | Tool           | Project agent path                                                   | File naming                    | Required fields                                                                       | Confidence                         | Project agents?                                                    |
-| -------------- | -------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------ |
+|----------------|----------------------------------------------------------------------|--------------------------------|---------------------------------------------------------------------------------------|------------------------------------|--------------------------------------------------------------------|
 | Claude Code    | `.claude/agents/`                                                    | `{name}.md`                    | Frontmatter: `name`, `description`                                                    | HIGH                               | **Yes**                                                            |
 | GitHub Copilot | `.github/agents/`                                                    | `{name}.agent.md`              | Frontmatter: `description`                                                            | HIGH                               | **Yes — with rename**                                              |
 | Cursor         | `.cursor/agents/`                                                    | `{name}.md`                    | Frontmatter: `name`, `description`                                                    | HIGH (Context7 `/websites/cursor`) | **Yes**                                                            |
@@ -226,8 +230,7 @@ Optional keys include `nickname_candidates`, `model`, `model_reasoning_effort`, 
 | Gemini CLI     | `.gemini/agents/` (project); `~/.gemini/agents/` (user)              | `{name}.md` + YAML frontmatter | Frontmatter: at least `name`, `description` (see docs for `kind`, tools, model, etc.) | HIGH                               | **Yes — enable `experimental.enableAgents`; validate frontmatter** |
 | Antigravity    | **Not established** (kit uses `.agents/`; not vendor-proven for IDE) | n/a                            | n/a                                                                                   | LOW                                | **Skip — no sourced subagent format**                              |
 | Codex          | `.codex/agents/` (project); `~/.codex/agents/` (user)                | `{name}.toml` (convention)     | TOML: `name`, `description`, `developer_instructions`                                 | HIGH                               | **No — `.md` kit agents ≠ TOML subagents**                         |
-
-## <!-- prettier-ignore-end -->
+<!-- prettier-ignore-end -->
 
 ## URLs that returned 404
 
