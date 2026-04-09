@@ -1,0 +1,83 @@
+---
+description: Importing, capturing, archiving, or scraping web pages into the repo as markdown reference docs (articles, official docs, API pages, guides)—not video or social feeds
+alwaysApply: false
+---
+
+# Web docs import (Firecrawl)
+
+Use this workflow when the goal is to **keep a copy of a web page as documentation in this repository**—however the user phrases it (e.g. import this URL, save this page, capture this doc, archive this article, pull this into `docs/context`, scrape for reference).
+
+## Tooling
+
+- Use **Firecrawl MCP** for fetching and extraction—not generic browser-only browsing as the sole step.
+- Prefer **markdown** output. Preserve headings, lists, links, tables, and code blocks when possible.
+- Strip site chrome: navigation, sidebars, footers, cookie banners, search UI, comment sections, ads, and similar.
+
+## Output
+
+- **Default path:** `docs/context/<slug>.md` (short slug from page title or hostname path; ask if the user wants a different location).
+- **File header** (top of the file, before the body):
+    - Page title
+    - Source URL (full string)
+    - Capture date (use the user-info “today” date when not specified)
+
+## Scrape options
+
+Pass arguments to **`firecrawl_scrape`** (see MCP tool schema). For this rule, **start with a small payload**—`onlyMainContent` already drops most chrome; add `excludeTags` only when sidebars, ads, or TOCs still leak through.
+
+**Default (full page as markdown):**
+
+```json
+{
+    "url": "https://example.com/docs/page",
+    "formats": ["markdown"],
+    "onlyMainContent": true
+}
+```
+
+**When boilerplate persists** (tune selectors to the site; avoid huge lists):
+
+```json
+{
+    "url": "https://example.com/docs/page",
+    "formats": ["markdown"],
+    "onlyMainContent": true,
+    "excludeTags": [
+        "nav",
+        "footer",
+        "header",
+        "aside",
+        "#sidebar",
+        ".sidebar",
+        ".docs-nav",
+        ".table-of-contents",
+        ".toc",
+        ".ad",
+        ".comments",
+        ".social-share",
+        ".cta",
+        ".announcement-banner"
+    ]
+}
+```
+
+**Optional knobs** (use when needed; unsupported options → **Extraction notes**):
+
+- `waitFor`: milliseconds before scrape (SPAs, lazy content)—try `2000`–`8000` if body is empty or stubby.
+- `removeBase64Images`: `true` to shrink output when pages inline huge data-URI images.
+- `maxAge`: cache window in seconds for **repeat** scrapes of the same stable URL (faster, per Firecrawl).
+
+If the page is **JS-rendered** and scrape is still thin, follow the tool’s own order: increase `waitFor`, try a more specific URL, then `firecrawl_map` with `search`, then `firecrawl_agent` as last resort—document what you tried in **Extraction notes** if the saved file is incomplete.
+
+## Quality and honesty
+
+- End the file with an **Extraction notes** section when anything is partial, truncated, paywalled, or engine-limited (unsupported options, timeout, missing sections). If extraction looks complete, you may omit it or write one line stating that.
+
+## Out of scope (do not treat as this rule)
+
+- **Video platforms** (e.g. YouTube watch pages), podcast pages, or “scrape this video” workflows—those are not “web docs import.” For **YouTube** capture saved to `docs/context/`, use [`import-youtube-video.mdc`](import-youtube-video.mdc) (Firecrawl markdown report). Otherwise point the user to captions/transcripts or other tools; still save under `docs/context/` only if they explicitly want a **written artifact** and the content is appropriate.
+- Purely conversational “look this up” with **no** request to persist in the repo—answer in chat; do not create a file unless they ask to save or import.
+
+## Relationship to other rules
+
+- Library/API **reference** questions may be covered by Context7 or project doc rules; use this rule when the deliverable is a **saved markdown file in `docs/context/`** from a URL.

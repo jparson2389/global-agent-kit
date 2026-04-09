@@ -1,5 +1,9 @@
 # IDE / local state
-.cursor/
+# Track kit projections (.cursor/agents, rules, skills) but ignore IDE-specific state
+.cursor/settings.json
+.cursor/hooks.json
+.cursor/hooks/
+.cursor/plans/
 .vscode/*
 .idea/
 *.code-workspace
