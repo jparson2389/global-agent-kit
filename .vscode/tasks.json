@@ -1,0 +1,30 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Format Markdown",
+            "type": "shell",
+            "command": "npm run format:md",
+            "problemMatcher": []
+        },
+        {
+            "label": "Lint Markdown",
+            "type": "shell",
+            "command": "npm run lint:md",
+            "problemMatcher": []
+        },
+        {
+            "label": "Check Markdown",
+            "type": "shell",
+            "command": "npm run check:md",
+            "problemMatcher": []
+        },
+        {
+            "type": "npm",
+            "script": "format:md",
+            "problemMatcher": ["$go"],
+            "label": "npm: format:md",
+            "detail": "prettier --write \"**/*.md\""
+        }
+    ]
+}

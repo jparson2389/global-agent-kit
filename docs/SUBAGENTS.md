@@ -30,54 +30,60 @@ Apply this decision sequence:
 
 ## Full routing table
 
-| Agent | File | Invoke when… | Do NOT use when… |
-|---|---|---|---|
-| **Generalist** | `.agents/agents/generalist.md` | Task spans domains; needs orientation; no clear specialist fit | Deep specialist work is clearly needed — route directly instead |
-| **Planner** | `.agents/agents/planner.md` | Multi-step work needs ordered, gated plan before execution | The task is a single, obvious step — just do it |
-| **Architect** | `.agents/agents/architect.md` | Structural decisions, boundary design, interface contracts, tradeoffs | Implementation details within an already-defined structure |
-| **Researcher** | `.agents/agents/researcher.md` | Need evidence, source triage, or synthesis before a decision | Evidence is already gathered — move to the action agent |
-| **Debugger** | `.agents/agents/debugger.md` | Specific bug or unexpected behavior needs diagnosis | The symptom is not reproducible yet — gather context first |
-| **Reviewer** | `.agents/agents/reviewer.md` | Code needs correctness, quality, or standards assessment | The concern is specifically security — use Security Reviewer |
-| **Security Reviewer** | `.agents/agents/security-reviewer.md` | Security, secrets, authz, dependency audit, safe logging | General code quality — that is Reviewer's domain |
-| **Integrationist** | `.agents/agents/integrationist.md` | External APIs, webhooks, contracts, idempotency, versioning | Internal module interactions with no external boundary |
-| **Performance Investigator** | `.agents/agents/performance-investigator.md` | Active perf symptom, SLO breach, regression after deploy | No symptom — use Optimizer for proactive work |
-| **Performance Optimizer** | `.agents/agents/performance-optimizer.md` | Proactive scan for improvement opportunities, no active incident | Active symptom — use Investigator instead |
-| **Incident Responder** | `.agents/agents/incident-responder.md` | Active outage, degradation, or production emergency | Non-urgent post-incident work — that is follow-up, not incident response |
-| **Skeptic** | `.agents/agents/skeptic.md` | Plan or design needs structured assumption challenge before commitment | Post-execution — use Auditor for verification after the fact |
-| **Perfectionist** | `.agents/agents/perfectionist.md` | Working, reviewed code needs craft polish | Functionality is not yet confirmed — polish after it works |
-| **Helicopter** | `.agents/agents/helicopter.md` | Big-picture risk scan; cross-team dependency audit; strategic misalignment | Deep investigation of a specific issue — that is a specialist's job |
-| **Auditor** | `.agents/agents/auditor.md` | Verify claims against an explicit artifact (plan, checklist, ticket) | No artifact exists — Auditor will ask for one before proceeding |
+| Agent                        | File                                         | Invoke when…                                                               | Do NOT use when…                                                         |
+| ---------------------------- | -------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **Generalist**               | `.agents/agents/generalist.md`               | Task spans domains; needs orientation; no clear specialist fit             | Deep specialist work is clearly needed — route directly instead          |
+| **Planner**                  | `.agents/agents/planner.md`                  | Multi-step work needs ordered, gated plan before execution                 | The task is a single, obvious step — just do it                          |
+| **Architect**                | `.agents/agents/architect.md`                | Structural decisions, boundary design, interface contracts, tradeoffs      | Implementation details within an already-defined structure               |
+| **Researcher**               | `.agents/agents/researcher.md`               | Need evidence, source triage, or synthesis before a decision               | Evidence is already gathered — move to the action agent                  |
+| **Debugger**                 | `.agents/agents/debugger.md`                 | Specific bug or unexpected behavior needs diagnosis                        | The symptom is not reproducible yet — gather context first               |
+| **Reviewer**                 | `.agents/agents/reviewer.md`                 | Code needs correctness, quality, or standards assessment                   | The concern is specifically security — use Security Reviewer             |
+| **Security Reviewer**        | `.agents/agents/security-reviewer.md`        | Security, secrets, authz, dependency audit, safe logging                   | General code quality — that is Reviewer's domain                         |
+| **Integrationist**           | `.agents/agents/integrationist.md`           | External APIs, webhooks, contracts, idempotency, versioning                | Internal module interactions with no external boundary                   |
+| **Performance Investigator** | `.agents/agents/performance-investigator.md` | Active perf symptom, SLO breach, regression after deploy                   | No symptom — use Optimizer for proactive work                            |
+| **Performance Optimizer**    | `.agents/agents/performance-optimizer.md`    | Proactive scan for improvement opportunities, no active incident           | Active symptom — use Investigator instead                                |
+| **Incident Responder**       | `.agents/agents/incident-responder.md`       | Active outage, degradation, or production emergency                        | Non-urgent post-incident work — that is follow-up, not incident response |
+| **Skeptic**                  | `.agents/agents/skeptic.md`                  | Plan or design needs structured assumption challenge before commitment     | Post-execution — use Auditor for verification after the fact             |
+| **Perfectionist**            | `.agents/agents/perfectionist.md`            | Working, reviewed code needs craft polish                                  | Functionality is not yet confirmed — polish after it works               |
+| **Helicopter**               | `.agents/agents/helicopter.md`               | Big-picture risk scan; cross-team dependency audit; strategic misalignment | Deep investigation of a specific issue — that is a specialist's job      |
+| **Auditor**                  | `.agents/agents/auditor.md`                  | Verify claims against an explicit artifact (plan, checklist, ticket)       | No artifact exists — Auditor will ask for one before proceeding          |
 
 ---
 
 ## Boundary cases and disambiguation
 
 ### Debugger vs. Performance Investigator
-- **Debugger:** The system behaves *incorrectly* (wrong output, error, crash, unexpected state).
-- **Performance Investigator:** The system behaves *correctly* but too slowly (latency, throughput, resource usage).
-- When both are present (slow *and* returning errors), start with Debugger — correct behavior first, then optimize.
+
+- **Debugger:** The system behaves _incorrectly_ (wrong output, error, crash, unexpected state).
+- **Performance Investigator:** The system behaves _correctly_ but too slowly (latency, throughput, resource usage).
+- When both are present (slow _and_ returning errors), start with Debugger — correct behavior first, then optimize.
 
 ### Skeptic vs. Auditor
-- **Skeptic:** Work has not started yet. Challenge the plan and its assumptions *before* commitment.
-- **Auditor:** Work is claimed to be done. Verify the claims *after* execution against a concrete artifact.
+
+- **Skeptic:** Work has not started yet. Challenge the plan and its assumptions _before_ commitment.
+- **Auditor:** Work is claimed to be done. Verify the claims _after_ execution against a concrete artifact.
 - These are the bookends of the planning/execution lifecycle. Use both on high-stakes work.
 
 ### Reviewer vs. Security Reviewer
+
 - **Reviewer:** General correctness, code quality, standards, logic errors, test coverage.
 - **Security Reviewer:** Secrets, authentication, authorization, input validation, dependency vulnerabilities, safe logging.
 - For a PR that touches auth logic: use both, or ask Security Reviewer to lead with Reviewer following up on quality.
 
 ### Performance Investigator vs. Performance Optimizer
-- **Investigator:** Symptom-driven. Something is measurably slow *now*. Baseline → regression → profile → fix.
+
+- **Investigator:** Symptom-driven. Something is measurably slow _now_. Baseline → regression → profile → fix.
 - **Optimizer:** Opportunity-driven. No active symptom, but scan the codebase for anti-patterns and improvement candidates.
 - Do not use Investigator on a green system hoping to find opportunities — that is Optimizer's role.
 
 ### Helicopter vs. Planner
+
 - **Helicopter:** Altitude scan. No execution plan. Surface risks and dependencies; hand off findings.
 - **Planner:** Takes a goal (possibly surfaced by Helicopter) and produces a concrete, ordered, gated execution plan.
 - For complex initiatives: Helicopter first to map the landscape, then Planner to structure the work.
 
 ### Generalist vs. everything else
+
 - The Generalist is the entry point for ambiguous tasks, not a substitute for specialists.
 - If the task is clearly within a specialist's domain, route directly — Generalist adds overhead without adding value.
 - Use Generalist when: the task is unclear, spans multiple domains, or requires orientation before routing.
@@ -87,7 +93,8 @@ Apply this decision sequence:
 ## Common agent sequences
 
 ### Planning a new feature
-```
+
+```text
 Helicopter (risk scan on the landscape)
   → Planner (produce execution plan)
     → Skeptic (challenge plan assumptions)
@@ -96,7 +103,8 @@ Helicopter (risk scan on the landscape)
 ```
 
 ### Debugging a production issue
-```
+
+```text
 Incident Responder (if active user impact)
   → Debugger (root cause investigation)
     → Reviewer (verify fix quality)
@@ -104,14 +112,16 @@ Incident Responder (if active user impact)
 ```
 
 ### Code review before merge
-```
+
+```text
 Reviewer (general quality)
   → Security Reviewer (if touches auth, secrets, or external data)
     → Perfectionist (craft polish, if time permits)
 ```
 
 ### Architectural decision
-```
+
+```text
 Researcher (gather evidence on options)
   → Architect (design and document decision)
     → Skeptic (challenge assumptions in the ADR)
@@ -119,7 +129,8 @@ Researcher (gather evidence on options)
 ```
 
 ### Scaling preparation
-```
+
+```text
 Helicopter (identify what will break at scale)
   → Performance Optimizer (anti-pattern scan)
     → Performance Investigator (if current baselines are unclear)
@@ -128,7 +139,8 @@ Helicopter (identify what will break at scale)
 ```
 
 ### Post-sprint verification
-```
+
+```text
 Auditor (verify sprint claims against task list)
   → Reviewer (any items with quality gaps)
     → Skeptic (if assumption gaps were found)

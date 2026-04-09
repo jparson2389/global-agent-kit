@@ -6,9 +6,11 @@ description: Set up a new project quickly and safely.
 # Bootstrap Command
 
 ## Purpose
+
 Orient to a new or unfamiliar repository — understand its structure, conventions, and operational commands — so that subsequent work can be done correctly and without violating established patterns.
 
 ## When to invoke
+
 - Starting work on an unfamiliar repo for the first time
 - Onboarding a new team member or agent to a codebase
 - Returning to a repo after a long gap
@@ -16,11 +18,11 @@ Orient to a new or unfamiliar repository — understand its structure, conventio
 
 ## Agent delegation
 
-| Step | Agent | Input | Output |
-|---|---|---|---|
-| 1. Structural orientation | `agents/generalist.md` | Repo root | Stack, entry points, directory map, key conventions |
-| 2. Deep research (if needed) | `agents/researcher.md` | Specific unknowns from step 1 | Evidence on architecture, design decisions, or domain |
-| 3. Risk scan (for significant work) | `agents/helicopter.md` | Repo + planned work | Big-picture risks, known debt, blind spots |
+| Step                                | Agent                  | Input                         | Output                                                |
+| ----------------------------------- | ---------------------- | ----------------------------- | ----------------------------------------------------- |
+| 1. Structural orientation           | `agents/generalist.md` | Repo root                     | Stack, entry points, directory map, key conventions   |
+| 2. Deep research (if needed)        | `agents/researcher.md` | Specific unknowns from step 1 | Evidence on architecture, design decisions, or domain |
+| 3. Risk scan (for significant work) | `agents/helicopter.md` | Repo + planned work           | Big-picture risks, known debt, blind spots            |
 
 Steps 2 and 3 are conditional: invoke Researcher when the orientation surfaces significant unknowns about intent or design; invoke Helicopter when the upcoming work is large or cross-cutting.
 
@@ -36,6 +38,7 @@ Steps 2 and 3 are conditional: invoke Researcher when the orientation surfaces s
 ## Expected output
 
 An orientation summary containing:
+
 - **Stack** — language(s), framework(s), key libraries
 - **Directory map** — top-level directories and their roles (one line each)
 - **Operational commands** — install, build, run, test, lint (exact commands)
@@ -45,6 +48,7 @@ An orientation summary containing:
 - **Recommended first reads** — 2–3 files that would give a new contributor the most context fastest
 
 ## Verification
+
 - Operational commands are verified (run at least one — typically the test or lint command)
 - The orientation summary is accurate enough that a second agent or person could begin work without re-reading the whole repo
 - Gaps and unknowns are named explicitly, not glossed over

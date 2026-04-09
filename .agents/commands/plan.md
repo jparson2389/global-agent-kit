@@ -6,22 +6,24 @@ description: Turn the request into an execution plan.
 # Plan Command
 
 ## Purpose
+
 Transform a goal, feature request, or ambiguous task into a concrete, ordered, gated execution plan before any code is written.
 
 ## When to invoke
+
 - The user asks for a plan, roadmap, or breakdown before implementation begins
 - The task is multi-step with non-obvious dependencies
 - The user wants to align on approach before committing work
 
 ## Agent delegation
 
-| Step | Agent / Skill | Input | Output |
-|---|---|---|---|
-| 1. Orient and decompose | `agents/generalist.md` | Raw request | Scoped goal, rough task breakdown, relevant file context |
-| 2. Produce execution plan | `agents/planner.md` | Scoped goal + constraints | Ordered phases, gates, assumptions list, open questions |
-| 3. Challenge assumptions | `agents/skeptic.md` | Plan + assumption list | Revised assumptions, blockers, accepted risks |
-| 4. Structural review (if needed) | `agents/architect.md` | Plan phases that involve structural decisions | ADR or interface contract for relevant phases |
-| 5. Finalize | `agents/planner.md` | Plan + Skeptic output | Baselined plan with resolved or documented open items |
+| Step                             | Agent / Skill          | Input                                         | Output                                                   |
+| -------------------------------- | ---------------------- | --------------------------------------------- | -------------------------------------------------------- |
+| 1. Orient and decompose          | `agents/generalist.md` | Raw request                                   | Scoped goal, rough task breakdown, relevant file context |
+| 2. Produce execution plan        | `agents/planner.md`    | Scoped goal + constraints                     | Ordered phases, gates, assumptions list, open questions  |
+| 3. Challenge assumptions         | `agents/skeptic.md`    | Plan + assumption list                        | Revised assumptions, blockers, accepted risks            |
+| 4. Structural review (if needed) | `agents/architect.md`  | Plan phases that involve structural decisions | ADR or interface contract for relevant phases            |
+| 5. Finalize                      | `agents/planner.md`    | Plan + Skeptic output                         | Baselined plan with resolved or documented open items    |
 
 Steps 3 and 4 are conditional: invoke Skeptic whenever the plan has Untested or Fragile assumptions; invoke Architect only if a phase requires a structural decision that has not yet been made.
 
@@ -39,6 +41,7 @@ Steps 3 and 4 are conditional: invoke Skeptic whenever the plan has Untested or 
 ## Expected output
 
 A plan document containing:
+
 - **Goal** — one sentence
 - **Scope** — in / out / deferred
 - **Phases** — each with ordered steps, a verifiable gate, and a named execution owner
@@ -47,6 +50,7 @@ A plan document containing:
 - **Open questions** — unresolved items that must be answered before or during execution
 
 ## Verification
+
 - Every phase has a gate with a concrete pass/fail criterion (not "check if it works")
 - All Fragile assumptions have been reviewed by Skeptic or explicitly accepted with rationale
 - The plan can be handed to an executor (agent or human) who can proceed without asking for clarification

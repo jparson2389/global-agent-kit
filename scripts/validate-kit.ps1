@@ -17,15 +17,20 @@
 .PARAMETER ExpectIde
   Optional: cursor | claude | none — verify projected layout exists at repo root.
 
+.PARAMETER CheckCursorParity
+  When set, require each .agents/agents/*.md to match .cursor/agents/<same name> byte-for-byte (SHA-256).
+
 .EXAMPLE
   ./scripts/validate-kit.ps1
   ./scripts/validate-kit.ps1 -Strict
   ./scripts/validate-kit.ps1 -ExpectIde cursor
+  ./scripts/validate-kit.ps1 -CheckCursorParity
 #>
 param(
   [switch]$Strict,
   [int]$MinLines = 200,
-  [string]$ExpectIde = ''
+  [string]$ExpectIde = '',
+  [switch]$CheckCursorParity
 )
 
 $ErrorActionPreference = 'Stop'
@@ -41,6 +46,10 @@ if (-not (Test-Path -LiteralPath $AgentsRoot)) {
 
 if ($env:VALIDATE_KIT_EXPECT_IDE -and -not $ExpectIde) {
   $ExpectIde = $env:VALIDATE_KIT_EXPECT_IDE
+}
+
+if ($env:VALIDATE_KIT_CHECK_CURSOR_PARITY -eq '1' -and -not $CheckCursorParity) {
+  $CheckCursorParity = $true
 }
 
 function Test-Frontmatter([string]$path, [string[]]$required) {
@@ -96,6 +105,34 @@ function Test-SkillQuality([string]$path) {
   }
 }
 
+function Test-CursorAgentParity {
+  if (-not $CheckCursorParity) {
+    return
+  }
+  $cursorAgents = Join-Path $KitRoot '.cursor/agents'
+  if (-not (Test-Path -LiteralPath $cursorAgents)) {
+    Write-Host "validate-kit: -CheckCursorParity requires .cursor/agents (missing)" -ForegroundColor Red
+    $script:failed = $true
+    return
+  }
+  $agentFiles = @(Get-ChildItem -Path (Join-Path $AgentsRoot 'agents') -Filter '*.md' -File -ErrorAction SilentlyContinue | Sort-Object Name)
+  foreach ($item in $agentFiles) {
+    $src = $item.FullName
+    $dest = Join-Path $cursorAgents $item.Name
+    if (-not (Test-Path -LiteralPath $dest)) {
+      Write-Host "validate-kit: missing Cursor projection for $($item.Name) — expected $dest" -ForegroundColor Red
+      $script:failed = $true
+      continue
+    }
+    $h1 = (Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash
+    $h2 = (Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash
+    if ($h1 -ne $h2) {
+      Write-Host "validate-kit: agent parity mismatch for $($item.Name) — .agents/agents and .cursor/agents differ (re-copy from canonical)" -ForegroundColor Red
+      $script:failed = $true
+    }
+  }
+}
+
 function Test-Layout {
   switch ($ExpectIde) {
     'cursor' {
@@ -144,6 +181,7 @@ Get-ChildItem -Path (Join-Path $AgentsRoot 'commands') -Filter '*.md' -File -Err
 }
 
 Test-Layout
+Test-CursorAgentParity
 
 if ($failed) {
   exit 1

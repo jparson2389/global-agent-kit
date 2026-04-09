@@ -1,50 +1,65 @@
 ---
 name: planning
 description: >-
-  Turn goals and constraints into ordered tasks with verification, risks, and
-  handoffs to discovery, implementation, testing, and release skills.
+    Turn goals and constraints into ordered tasks with verification, risks, and handoffs
+    to discovery, implementation, testing, and release skills.
 ---
 
 # Planning Skill
 
-This skill produces **actionable plans**: clear goals, **ordered** work units, **verification** per step, **risks**, and explicit **unknowns**—so execution skills do not improvise scope. It follows **Agent Skills** ([agentskills.io](https://agentskills.io/what-are-skills)): YAML `name`/`description` support **discovery**; **activation** loads full instructions; optional **`references/`** (templates for ADRs, RFCs) or **`assets/`** (checklist PDFs) can live beside `SKILL.md` for org-specific planning norms.
+This skill produces **actionable plans**: clear goals, **ordered** work units,
+**verification** per step, **risks**, and explicit **unknowns**—so execution skills do
+not improvise scope. It follows **Agent Skills**
+([agentskills.io](https://agentskills.io/what-are-skills)): YAML `name`/`description`
+support **discovery**; **activation** loads full instructions; optional
+**`references/`** (templates for ADRs, RFCs) or **`assets/`** (checklist PDFs) can live
+beside `SKILL.md` for org-specific planning norms.
 
 ## Scope
 
-**In scope**
+### In scope
 
 - **Decomposing** multi-step work (features, refactors, migrations, investigations).
 - Surfacing **decision points** and **dependencies** between tasks.
-- Assigning **verification** criteria: tests, commands, sign-offs, or observable outcomes.
+- Assigning **verification** criteria: tests, commands, sign-offs, or observable
+  outcomes.
 - **Risk and fallback** sections: what could go wrong, how to detect it early.
 - **Sequencing**: what must happen before what; parallel vs serial work.
 
-**Out of scope (hand off)**
+### Out of scope (hand off)
 
 - **Writing production code** → **implementation** skill after plan approval.
 - **Exploring an unfamiliar repo** with no goal yet → **discovery** skill first.
-- **Debugging** a specific failure → **debugging** skill; planning may follow to structure a fix rollout.
-- **Architecture decisions** that need deep tradeoff analysis → **Architect** subagent input feeding the plan.
-- **Incident response** → **incident-responder** skill; planning for **post-incident** follow-ups is in scope once stable.
+- **Debugging** a specific failure → **debugging** skill; planning may follow to
+  structure a fix rollout.
+- **Architecture decisions** that need deep tradeoff analysis → **Architect** subagent
+  input feeding the plan.
+- **Incident response** → **incident-responder** skill; planning for **post-incident**
+  follow-ups is in scope once stable.
 
 ## Branching: type of plan
 
 Choose early; state it in the output header.
 
 1. **Greenfield / feature plan**
-   - Needs: requirements slice, API or UX contract, **testing** strategy, **release** notes.
+    - Needs: requirements slice, API or UX contract, **testing** strategy, **release**
+      notes.
 
 2. **Bugfix / hotfix plan**
-   - Needs: **repro**, **rollback**, smallest safe change, verification on **staging** if applicable.
+    - Needs: **repro**, **rollback**, smallest safe change, verification on **staging**
+      if applicable.
 
 3. **Migration / data plan**
-   - Needs: **backfill** order, **idempotency**, **downtime** window, **reconciliation** checks.
+    - Needs: **backfill** order, **idempotency**, **downtime** window,
+      **reconciliation** checks.
 
 4. **Refactor plan**
-   - Needs: **behavior parity** definition, incremental steps, **testing** after each slice.
+    - Needs: **behavior parity** definition, incremental steps, **testing** after each
+      slice.
 
 5. **Research / spike plan**
-   - Needs: time-box, **questions** to answer, **deliverable** (doc, prototype), **exit** criteria.
+    - Needs: time-box, **questions** to answer, **deliverable** (doc, prototype),
+      **exit** criteria.
 
 If the user mixes types, **split** into phases with different verification styles.
 
@@ -63,13 +78,13 @@ Plans that skip (3) tend to fail in the middle; plans that skip (5) fail in prod
 
 ## Failure modes and responses
 
-| Symptom | Likely cause | Response |
-|--------|----------------|----------|
-| Tasks too large (“implement auth”) | Missing decomposition | Break into verifiable slices |
-| No owner for decisions | Ambiguous roles | Add **Decision:** lines or ask user |
-| Verification is vague (“works”) | Untestable criteria | Replace with command, test name, or observable |
-| Plan ignores CI/deploy | Ops blind spot | Add **release** / **testing** steps |
-| Endless tasks | Scope creep | **MVP** slice + **defer** list |
+| Symptom                            | Likely cause          | Response                                       |
+| ---------------------------------- | --------------------- | ---------------------------------------------- |
+| Tasks too large (“implement auth”) | Missing decomposition | Break into verifiable slices                   |
+| No owner for decisions             | Ambiguous roles       | Add **Decision:** lines or ask user            |
+| Verification is vague (“works”)    | Untestable criteria   | Replace with command, test name, or observable |
+| Plan ignores CI/deploy             | Ops blind spot        | Add **release** / **testing** steps            |
+| Endless tasks                      | Scope creep           | **MVP** slice + **defer** list                 |
 
 ## Cross-stack notes
 
@@ -80,7 +95,8 @@ Planning is stack-agnostic, but **verification** should name **real** artifacts:
 - **Data:** migration files, **batch job** names, **idempotency** keys.
 - **APIs:** version bumps, **OpenAPI** diff, consumer notification.
 
-Avoid generic “run tests” without pointing to **how this repo** runs them—use **discovery** output when unknown.
+Avoid generic “run tests” without pointing to **how this repo** runs them—use
+**discovery** output when unknown.
 
 ## Worked example A — Feature with API + UI
 
@@ -88,14 +104,17 @@ Avoid generic “run tests” without pointing to **how this repo** runs them—
 
 **Plan sketch:**
 
-1. **Discovery** (if needed): locate export patterns, auth middleware, existing CSV utilities.
-2. **Contract:** define endpoint, **pagination**, **max rows**, error shape; **Integrationist** if external.
+1. **Discovery** (if needed): locate export patterns, auth middleware, existing CSV
+   utilities.
+2. **Contract:** define endpoint, **pagination**, **max rows**, error shape;
+   **Integrationist** if external.
 3. **Backend:** implement handler + **tests**; verify with **testing** skill commands.
 4. **Frontend:** wire button + **loading** + **errors**; verify manually or e2e.
 5. **Docs:** user-facing blurb in help; **documentation** skill.
 6. **Release:** changelog, **feature flag** if risky; **release** skill.
 
-**Risks:** memory on large exports → **streaming**; authz → **Security Reviewer** spot-check.
+**Risks:** memory on large exports → **streaming**; authz → **Security Reviewer**
+spot-check.
 
 ## Worked example B — Database migration
 
@@ -103,11 +122,15 @@ Avoid generic “run tests” without pointing to **how this repo** runs them—
 
 **Plan:**
 
-1. **Phase 1:** Add nullable column + **backfill** job or **dual-write**; verify row counts.
-2. **Phase 2:** Enforce **NOT NULL** after backfill complete; verify **constraint** migration.
-3. **Rollback:** how to revert **without** data loss; **feature** off switch if app reads column.
+1. **Phase 1:** Add nullable column + **backfill** job or **dual-write**; verify row
+   counts.
+2. **Phase 2:** Enforce **NOT NULL** after backfill complete; verify **constraint**
+   migration.
+3. **Rollback:** how to revert **without** data loss; **feature** off switch if app
+   reads column.
 
-**Verification:** SQL counts, **staging** dry-run, **application** reads correct default.
+**Verification:** SQL counts, **staging** dry-run, **application** reads correct
+default.
 
 ## Worked example C — Time-boxed spike
 
@@ -116,9 +139,11 @@ Avoid generic “run tests” without pointing to **how this repo** runs them—
 **Plan:**
 
 1. **Spike duration:** e.g. 4 hours.
-2. **Deliverable:** small benchmark or **fixture** parser + **notes** on license and bundle size.
+2. **Deliverable:** small benchmark or **fixture** parser + **notes** on license and
+   bundle size.
 3. **Exit:** **go/no-go** criteria (performance floor, maintenance signal).
-4. **Hand off:** if **go**, create **implementation** tasks; if **no-go**, document alternatives.
+4. **Hand off:** if **go**, create **implementation** tasks; if **no-go**, document
+   alternatives.
 
 ## Composes-with
 
@@ -129,7 +154,8 @@ Avoid generic “run tests” without pointing to **how this repo** runs them—
 - **documentation** — Communicates plan outcomes to humans.
 - **release** — Shipping, versioning, rollout when plan reaches “done.”
 
-Subagents: **Architect** (boundaries), **Skeptic** (pre-mortem on risky plans), **Planner** subagent alias in this kit.
+Subagents: **Architect** (boundaries), **Skeptic** (pre-mortem on risky plans),
+**Planner** subagent alias in this kit.
 
 ## Progressive disclosure (Agent Skills)
 
@@ -153,7 +179,7 @@ planning/
 **Unknowns / decisions:**
 
 | Item | Owner | Due |
-|------|-------|-----|
+| ---- | ----- | --- |
 
 **Tasks (ordered):**
 
@@ -170,8 +196,8 @@ planning/
 
 For high-stakes plans, add a **pre-mortem** prompt:
 
-- “This plan fails most often because ___.”
-- “Earliest signal of failure: ___.”
+- “This plan fails most often because \_\_\_.”
+- “Earliest signal of failure: \_\_\_.”
 
 Aligns with **Skeptic** subagent without duplicating full persona prose.
 
@@ -202,7 +228,8 @@ Always end with:
 ## Skill verification (meta)
 
 - Plan does not **invent** repo facts—**discovery** cited or marked TBD.
-- Verification strings are **specific** enough that another agent can execute without telepathy.
+- Verification strings are **specific** enough that another agent can execute without
+  telepathy.
 
 ## When to pause and ask the user
 
@@ -216,7 +243,8 @@ Offer a **default plan** and risks if the user wants to move fast.
 
 ## Pairing with implementation
 
-Plans should be **stable** enough to implement without constant renegotiation. When reality **invalidates** a task:
+Plans should be **stable** enough to implement without constant renegotiation. When
+reality **invalidates** a task:
 
 - **Revise** the plan explicitly; do not silently expand scope in **implementation**.
 

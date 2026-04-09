@@ -1,0 +1,24 @@
+{
+    "proseWrap": "preserve",
+    "overrides": [
+        {
+            "files": [
+                ".agents/agents/**/*.md",
+                ".agents/skills/**/SKILL.md",
+                ".cursor/agents/**/*.md",
+                ".cursor/skills/**/SKILL.md"
+            ],
+            "options": {
+                "printWidth": 1000,
+                "proseWrap": "preserve"
+            }
+        },
+        {
+            "files": ["docs/**/*.md"],
+            "options": {
+                "printWidth": 1000,
+                "proseWrap": "preserve"
+            }
+        }
+    ]
+}

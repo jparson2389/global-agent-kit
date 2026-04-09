@@ -6,23 +6,26 @@ description: Implement the requested change.
 # Build Command
 
 ## Purpose
+
 Implement a requested change correctly, minimally, and in keeping with the repo's conventions — then verify it works.
 
 ## When to invoke
+
 - The user asks to implement a feature, fix, or modification
 - A plan phase is ready for execution
 - A specific, scoped change needs to be made
 
 ## Agent delegation
 
-| Step | Agent / Skill | Input | Output |
-|---|---|---|---|
-| 1. Orient (if needed) | `agents/generalist.md` | Request + repo | Relevant files, conventions, constraints |
-| 2. Implement | `skills/implementation/SKILL.md` | Scoped change + conventions | Working code change |
-| 3. Verify | `agents/reviewer.md` (quick pass) | Changed files | Obvious issues caught before handoff |
-| 4. Escalate if needed | Route to specialist (see below) | Specific concern | Specialist assessment |
+| Step                  | Agent / Skill                     | Input                       | Output                                   |
+| --------------------- | --------------------------------- | --------------------------- | ---------------------------------------- |
+| 1. Orient (if needed) | `agents/generalist.md`            | Request + repo              | Relevant files, conventions, constraints |
+| 2. Implement          | `skills/implementation/SKILL.md`  | Scoped change + conventions | Working code change                      |
+| 3. Verify             | `agents/reviewer.md` (quick pass) | Changed files               | Obvious issues caught before handoff     |
+| 4. Escalate if needed | Route to specialist (see below)   | Specific concern            | Specialist assessment                    |
 
 Escalation routes:
+
 - Bug discovered during build → `agents/debugger.md`
 - Security concern surfaces → `agents/security-reviewer.md`
 - Structural decision needed → `agents/architect.md`
@@ -45,6 +48,7 @@ Escalation routes:
 - A brief change summary: files modified, approach taken, anything the caller should verify
 
 ## Verification
+
 - The change does what was requested and nothing else
 - Existing tests pass (or new tests cover the change)
 - No unrelated files were modified

@@ -1,6 +1,6 @@
 # IDE / local state
 .cursor/
-.vscode/
+.vscode/*
 .idea/
 *.code-workspace
 
@@ -11,6 +11,10 @@
 
 # Cursor research notes (unformatted, local only)
 docs/CURSOR-RESEARCH.md
+logs/cursor_firecrawl_youtube_video_scraping.md
+logs/
+docs/context/
+docs/codex/
 
 # OS
 .DS_Store
@@ -19,9 +23,17 @@ desktop.ini
 
 # Node
 node_modules/
+.firecrawl/
 
 # Python
 __pycache__/
 *.pyc
 .venv/
 venv/
+
+!.env.example
+.claude/settings.local.json
+!.vscode/launch.json
+!.vscode/tasks.json
+docs/Skills-The-Future-of-AI-Workflows.md
+!logs/research-audit-2026-04-06T095000Z_ide-agents-research.md

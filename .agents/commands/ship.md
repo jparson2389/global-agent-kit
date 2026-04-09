@@ -6,21 +6,23 @@ description: Prepare the work to merge or release.
 # Ship Command
 
 ## Purpose
+
 Confirm that a piece of work is genuinely ready to merge or release — not just done from the author's perspective, but verifiably complete, safe, and documented.
 
 ## When to invoke
+
 - Work is claimed complete and the next step is merge, deploy, or release
 - A release checklist needs verification before go-live
 - The team wants a pre-ship safety gate
 
 ## Agent delegation
 
-| Step | Agent | Input | Output |
-|---|---|---|---|
-| 1. Completion verification | `agents/auditor.md` | Acceptance criteria, task list, or release checklist | Per-item verified / unverified / dropped status |
-| 2. Final review (if not already done) | `agents/reviewer.md` | Changed files | Any blocking quality issues |
-| 3. Security check | `agents/security-reviewer.md` | Changed files (security-relevant paths) | Secrets, authz, and logging sign-off |
-| 4. Risk scan (for significant releases) | `agents/helicopter.md` | Release scope and active work streams | Now / Soon / Watch risk map |
+| Step                                    | Agent                         | Input                                                | Output                                          |
+| --------------------------------------- | ----------------------------- | ---------------------------------------------------- | ----------------------------------------------- |
+| 1. Completion verification              | `agents/auditor.md`           | Acceptance criteria, task list, or release checklist | Per-item verified / unverified / dropped status |
+| 2. Final review (if not already done)   | `agents/reviewer.md`          | Changed files                                        | Any blocking quality issues                     |
+| 3. Security check                       | `agents/security-reviewer.md` | Changed files (security-relevant paths)              | Secrets, authz, and logging sign-off            |
+| 4. Risk scan (for significant releases) | `agents/helicopter.md`        | Release scope and active work streams                | Now / Soon / Watch risk map                     |
 
 Steps 2 and 3 are conditional: skip if a full review was already completed and signed off in this cycle. Step 4 is conditional: invoke for significant releases, migrations, or changes with cross-team impact; skip for routine merges.
 
@@ -37,6 +39,7 @@ Steps 2 and 3 are conditional: skip if a full review was already completed and s
 ## Expected output
 
 A ship summary containing:
+
 - **Scope** — what is included in this merge or release
 - **Completion status** — Auditor results: N/N items verified (with proof tier)
 - **Review status** — Reviewer sign-off or "not required" with rationale
@@ -46,6 +49,7 @@ A ship summary containing:
 - **Recommendation** — ready to ship / blocked by [specific item]
 
 ## Verification
+
 - All acceptance criteria are verified with T1–T2 proof (automated or direct artifact) where possible
 - No P1/P2 review findings are open
 - No secrets or credentials appear in the diff

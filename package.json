@@ -1,0 +1,19 @@
+{
+    "name": "global-agent-kit",
+    "private": true,
+    "description": "Portable agents, skills, rules, commands, and templates for AI-assisted development.",
+    "scripts": {
+        "lint:md": "npm run lint:md:kit && npm run lint:md:handbook",
+        "lint:md:kit": "markdownlint-cli2 --no-globs \".agents/**/*.md\" \".cursor/agents/**/*.md\" \".cursor/skills/**/*.md\" \".cursor/rules/**/*.md\" \".claude/skills/**/*.md\" \".codex/**/*.md\"",
+        "lint:md:handbook": "markdownlint-cli2 --no-globs --config .markdownlint.handbook.jsonc \"*.md\" \"docs/**/*.md\" \"tasks/**/*.md\"",
+        "lint:md:fix": "markdownlint-cli2 --fix --no-globs \".agents/**/*.md\" \".cursor/agents/**/*.md\" \".cursor/skills/**/*.md\" \".cursor/rules/**/*.md\" \".claude/skills/**/*.md\" \".codex/**/*.md\" && markdownlint-cli2 --fix --no-globs --config .markdownlint.handbook.jsonc \"*.md\" \"docs/**/*.md\" \"tasks/**/*.md\"",
+        "format:md": "prettier --no-error-on-unmatched-pattern --write \"*.md\" \"docs/**/*.md\" \"tasks/**/*.md\" \".agents/**/*.md\" \".cursor/agents/**/*.md\" \".cursor/skills/**/*.md\" \".cursor/rules/**/*.md\" \".claude/skills/**/*.md\" \".codex/**/*.md\"",
+        "check:md": "npm run check:md:prettier && npm run lint:md",
+        "check:md:prettier": "prettier --no-error-on-unmatched-pattern --check \"*.md\" \"docs/**/*.md\" \"tasks/**/*.md\" \".agents/**/*.md\" \".cursor/agents/**/*.md\" \".cursor/skills/**/*.md\" \".cursor/rules/**/*.md\" \".claude/skills/**/*.md\" \".codex/**/*.md\""
+    },
+    "devDependencies": {
+        "markdownlint-cli2": "^0.22.0",
+        "prettier": "^3.8.1"
+    }
+}
+

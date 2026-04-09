@@ -4,13 +4,13 @@ This folder is a **portable kit** of markdown instructions for AI-assisted devel
 
 ## What each directory is for
 
-| Directory | Role |
-|-----------|------|
-| `agents/` | Personas: when to use them, how they behave, what they avoid. Use for routing and tone, not for duplicating every rule. |
-| `skills/` | Focused procedures (often `SKILL.md` per skill) with steps and expected outputs. Load when the task matches the skill's trigger. |
-| `rules/` | Stable standards (safety, code quality, output format). Treat as always-on unless the product overrides them in the target repo. |
-| `commands/` | Named playbooks (plan, build, ship) for repeatable multi-step actions. |
-| `templates/` | Patterns for **new** agent, skill, rule, or command files so additions stay consistent. |
+| Directory    | Role                                                                                                                             |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `agents/`    | Personas: when to use them, how they behave, what they avoid. Use for routing and tone, not for duplicating every rule.          |
+| `skills/`    | Focused procedures (often `SKILL.md` per skill) with steps and expected outputs. Load when the task matches the skill's trigger. |
+| `rules/`     | Stable standards (safety, code quality, output format). Treat as always-on unless the product overrides them in the target repo. |
+| `commands/`  | Named playbooks (plan, build, ship) for repeatable multi-step actions.                                                           |
+| `templates/` | Patterns for **new** agent, skill, rule, or command files so additions stay consistent.                                          |
 
 ## Suggested read order (for an AI)
 
@@ -25,7 +25,7 @@ This folder is a **portable kit** of markdown instructions for AI-assisted devel
 
 Every agent file in `agents/` and every `SKILL.md` in `skills/` must be at least **200 lines** of substantive content. This is not a padding requirement — it is a minimum depth standard. A file that meets the line count should contain:
 
-- A clear **mandate** and **core philosophy** (what this agent or skill is for, and what it is *not* for)
+- A clear **mandate** and **core philosophy** (what this agent or skill is for, and what it is _not_ for)
 - **Key responsibilities** with enough detail to act on without further clarification
 - A **workflow** or phase-by-phase procedure
 - A **scenario bank** with 3–6 realistic examples that show branching behavior
@@ -38,19 +38,20 @@ Files that fall below 200 lines are stubs: they communicate intent but not enoug
 ### Why this matters
 
 Agents and skills are read by AI systems under time and context pressure. Vague or thin files produce vague or thin behavior. A handbook-scale file gives the AI enough grounding to:
+
 - Recognize edge cases and apply judgment
 - Know when to hand off rather than proceeding
 - Produce consistent, predictable output across different prompts and contexts
 
 ## How subagents relate to skills
 
-**Agents** describe *who* is doing the work — the persona, mandate, judgment criteria, and boundaries. They define routing (when to use this agent) and handoffs (when to route away).
+**Agents** describe _who_ is doing the work — the persona, mandate, judgment criteria, and boundaries. They define routing (when to use this agent) and handoffs (when to route away).
 
-**Skills** describe *how* to do a class of work — step-by-step procedures, branching logic, evidence standards, and completion criteria. They are invoked *within* an agent's context when the task matches the skill's trigger.
+**Skills** describe _how_ to do a class of work — step-by-step procedures, branching logic, evidence standards, and completion criteria. They are invoked _within_ an agent's context when the task matches the skill's trigger.
 
 The relationship is:
 
-```
+```text
 Agent (who)
   └─ identifies task type
   └─ invokes Skill (how) when task matches skill's trigger
@@ -64,12 +65,12 @@ Example: the **Debugger** agent invokes the `skills/debugging/SKILL.md` for the 
 
 Some tasks benefit from explicit composition:
 
-| Pattern | Example |
-|---|---|
-| Agent → Skill | Debugger invokes debugging skill for repro ladder |
-| Agent → Agent | Planner hands plan to Skeptic before baselining |
+| Pattern               | Example                                                   |
+| --------------------- | --------------------------------------------------------- |
+| Agent → Skill         | Debugger invokes debugging skill for repro ladder         |
+| Agent → Agent         | Planner hands plan to Skeptic before baselining           |
 | Agent → Skill → Agent | Generalist uses discovery skill, then routes to Architect |
-| Parallel agents | Helicopter + Skeptic run simultaneously on a large plan |
+| Parallel agents       | Helicopter + Skeptic run simultaneously on a large plan   |
 
 Skills can also name which agents they compose with. Look for **Composes with** sections in `SKILL.md` files.
 
@@ -82,6 +83,7 @@ Use `scripts/install.ps1` or `scripts/install.sh` with a **target directory** (t
 ## Adding new agents and skills
 
 When adding a new agent to `.agents/agents/` (logical `agents/`):
+
 1. Use the template in `templates/` as a starting point.
 2. Meet the 200-line minimum with substantive content (see §The 200-line convention above).
 3. Add a row to the routing table in `AGENTS.md` and `docs/SUBAGENTS.md`.
@@ -89,6 +91,7 @@ When adding a new agent to `.agents/agents/` (logical `agents/`):
 5. Run the validator to confirm line count.
 
 When adding a new skill to `.agents/skills/`:
+
 1. Create a `skills/<name>/SKILL.md`.
 2. Include: scope, trigger condition, branching paths, evidence ladder, failure modes, cross-stack notes, 2–3 worked examples, composes-with links, and a completion checklist.
 3. Reference the skill from any agent whose mandate overlaps with it.
@@ -108,7 +111,7 @@ Track the kit version in the root `AGENTS.md` frontmatter (`version`). Current v
 
 Repository layout (portable kit under **`.agents/`**):
 
-```
+```text
 .agents/
   agents/          — persona *.md
   skills/          — */SKILL.md
@@ -127,14 +130,14 @@ This fictional pass checks that **agents**, **skills**, and **handoffs** connect
 
 **Situation:** A test passes locally but fails intermittently on CI.
 
-| Step | Kit artifact | Role |
-|------|----------------|------|
-| 1 | [`agents/debugger.md`](../.agents/agents/debugger.md) | **Debugger** owns diagnosis: repro ladder, hypothesis matrix, when to escalate. |
-| 2 | [`skills/testing/SKILL.md`](../.agents/skills/testing/SKILL.md) | Find authoritative test/lint commands (README, CI YAML); run the **narrowest** scope; capture the **first** error. |
-| 3 | [`skills/debugging/SKILL.md`](../.agents/skills/debugging/SKILL.md) | Follow the **flaky** branch: stress the single test, rule out shared state / time / parallelism. |
-| 4 | [`skills/implementation/SKILL.md`](../.agents/skills/implementation/SKILL.md) | Minimal fix (deterministic wait, isolated fixtures, race fix). |
-| 5 | [`agents/reviewer.md`](../.agents/agents/reviewer.md) | Review diff; apply **severity** rubric; invoke **Security Reviewer** only if auth/logging/secrets changed. |
-| 6 | [`skills/release/SKILL.md`](../.agents/skills/release/SKILL.md) | If the fix ships with flags, migrations, or user-visible behavior, confirm notes and rollback story. |
+| Step | Kit artifact                                                                  | Role                                                                                                               |
+| ---- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 1    | [`agents/debugger.md`](../.agents/agents/debugger.md)                         | **Debugger** owns diagnosis: repro ladder, hypothesis matrix, when to escalate.                                    |
+| 2    | [`skills/testing/SKILL.md`](../.agents/skills/testing/SKILL.md)               | Find authoritative test/lint commands (README, CI YAML); run the **narrowest** scope; capture the **first** error. |
+| 3    | [`skills/debugging/SKILL.md`](../.agents/skills/debugging/SKILL.md)           | Follow the **flaky** branch: stress the single test, rule out shared state / time / parallelism.                   |
+| 4    | [`skills/implementation/SKILL.md`](../.agents/skills/implementation/SKILL.md) | Minimal fix (deterministic wait, isolated fixtures, race fix).                                                     |
+| 5    | [`agents/reviewer.md`](../.agents/agents/reviewer.md)                         | Review diff; apply **severity** rubric; invoke **Security Reviewer** only if auth/logging/secrets changed.         |
+| 6    | [`skills/release/SKILL.md`](../.agents/skills/release/SKILL.md)               | If the fix ships with flags, migrations, or user-visible behavior, confirm notes and rollback story.               |
 
 **Escalations (only if needed):**
 

@@ -33,16 +33,16 @@ Task list derived from `.cursor/plans/enhance-restructure.plan.md` (portable `.a
 ## Tasks
 
 - [x] 0.0 Create feature branch
-  - [x] 0.1 Skipped: workspace is not a git repository yet; run `git init` and branch when ready.
+    - [x] 0.1 Skipped: workspace is not a git repository yet; run `git init` and branch when ready.
 - [x] 1.0 Phase 0 — Per-IDE research and artifact matrix
-  - [x] 1.1–1.7 Documented in `docs/IDE-ARTIFACTS.md`; linked from `docs/TOOLING.md`, `README.md`, `docs/KIT.md`.
+    - [x] 1.1–1.7 Documented in `docs/IDE-ARTIFACTS.md`; linked from `docs/TOOLING.md`, `README.md`, `docs/KIT.md`.
 - [x] 2.0 Phase 1 — Stabilize installer behavior (`install.sh` / `install.ps1`)
-  - [x] 2.1–2.7 Dry-run has no mkdir/copy; kit from `$KIT_ROOT/.agents/`; `--with-docs` targets repo root `docs/`; verified via WSL/PowerShell dry-run.
+    - [x] 2.1–2.7 Dry-run has no mkdir/copy; kit from `$KIT_ROOT/.agents/`; `--with-docs` targets repo root `docs/`; verified via WSL/PowerShell dry-run.
 - [x] 3.0 Phase 2 — IDE-aware installation (flags, prompt, auto-detect, multi-IDE projection)
-  - [x] 3.1–3.8 `--ide`, `--ide-mode`, `--no-interactive`, `--auto-detect` / `--no-auto-detect`; projection in both scripts.
+    - [x] 3.1–3.8 `--ide`, `--ide-mode`, `--no-interactive`, `--auto-detect` / `--no-auto-detect`; projection in both scripts.
 - [x] 4.0 Phase 3 — Copy vs symlink projection strategy
-  - [x] 4.1–4.3 `--ide-mode`; documented in `docs/INSTALL.md`.
+    - [x] 4.1–4.3 `--ide-mode`; documented in `docs/INSTALL.md`.
 - [x] 5.0 Phase 4 — Validation and skill quality gates
-  - [x] 5.1–5.5 `.agents/` roots; rules/commands; `--expect-ide` / `-ExpectIde`; skill quality warnings; validators pass on repo.
+    - [x] 5.1–5.5 `.agents/` roots; rules/commands; `--expect-ide` / `-ExpectIde`; skill quality warnings; validators pass on repo.
 - [x] 6.0 Phase 5 — Documentation contract (`INSTALL.md` / `TOOLING.md`)
-  - [x] 6.1–6.6 `INSTALL.md`, `TOOLING.md`, `KIT.md`, `README.md`, `AGENTS.md` updated.
+    - [x] 6.1–6.6 `INSTALL.md`, `TOOLING.md`, `KIT.md`, `README.md`, `AGENTS.md` updated.

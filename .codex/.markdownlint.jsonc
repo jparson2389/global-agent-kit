@@ -1,0 +1,4 @@
+// Overrides repo-root handbook config for Codex-projected content under `.codex/`.
+{
+    "extends": "../.markdownlint.kit.jsonc"
+}

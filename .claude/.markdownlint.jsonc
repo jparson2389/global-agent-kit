@@ -1,0 +1,4 @@
+// Overrides repo-root handbook config for Claude-projected skills under `.claude/`.
+{
+    "extends": "../.markdownlint.kit.jsonc"
+}

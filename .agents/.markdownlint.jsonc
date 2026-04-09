@@ -1,0 +1,5 @@
+// Overrides repo-root handbook config for everything under `.agents/`.
+// Keep in sync with `.cursor/.markdownlint.jsonc` and related kit paths.
+{
+    "extends": "../.markdownlint.kit.jsonc"
+}

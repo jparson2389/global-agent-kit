@@ -14,12 +14,12 @@ Each run creates or updates **`AGENTS.kit-stub.md` at the target repo root** (no
 
 ## Concepts
 
-| Term | Meaning |
-|------|---------|
-| **Kit mode** | `--mode` / `-Mode`: how **`TARGET/.agents/`** is created—**copy** (default) or **symlink** to this kit’s `.agents/`. |
-| **IDE mode** | `--ide-mode` / `-IdeMode`: how **projected** vendor folders (e.g. `.cursor/skills/`) are created—**copy** (default) or **symlink** back to `.agents/`. |
-| **Dry run** | No directories created, no files written, no symlinks—safe preview. |
-| **Projection** | Copy or link from `.agents/rules` and `.agents/skills` into paths like `.cursor/rules` and `.cursor/skills` per IDE. |
+| Term           | Meaning                                                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Kit mode**   | `--mode` / `-Mode`: how **`TARGET/.agents/`** is created—**copy** (default) or **symlink** to this kit’s `.agents/`.                                   |
+| **IDE mode**   | `--ide-mode` / `-IdeMode`: how **projected** vendor folders (e.g. `.cursor/skills/`) are created—**copy** (default) or **symlink** back to `.agents/`. |
+| **Dry run**    | No directories created, no files written, no symlinks—safe preview.                                                                                    |
+| **Projection** | Copy or link from `.agents/rules` and `.agents/skills` into paths like `.cursor/rules` and `.cursor/skills` per IDE.                                   |
 
 Re-run the installer with the same flags to **refresh** copy-based projections after kit updates.
 
@@ -45,17 +45,17 @@ cd path\to\global-agent-kit
 
 ### Parameters (summary)
 
-| Parameter | Meaning |
-|-----------|---------|
-| `-Target` | Destination repo root (required). |
-| `-Mode` | `Copy` or `Symlink` for **`TARGET/.agents/`** (default `Copy`). |
-| `-IdeMode` | `Copy` or `Symlink` for **projected** `.cursor/`, `.claude/`, etc. (default `Copy`). |
-| `-Ide` | `none`, `generic`, `codex`, `cursor`, `vscode`, `code-insiders` (same `.cursor/` projection as `cursor`), `claude`, `copilot`, `gemini`, `windsurf`, `opencode`, `antigravity`. |
-| `-NoInteractive` | Do not prompt; use `none` or set `GLOBAL_AGENT_KIT_IDE`. |
-| `-NoAutoDetect` | When `-Ide` is omitted, do not infer IDE from env/folders. |
-| `-DryRun` | Print actions only; **no** mkdir, copy, or symlink. |
-| `-Force` | Overwrite existing kit/projection/stub. |
-| `-WithDocs` | Copy `docs/` and root `AGENTS.md` / `README.md` to **target root**. |
+| Parameter        | Meaning                                                                                                                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-Target`        | Destination repo root (required).                                                                                                                                               |
+| `-Mode`          | `Copy` or `Symlink` for **`TARGET/.agents/`** (default `Copy`).                                                                                                                 |
+| `-IdeMode`       | `Copy` or `Symlink` for **projected** `.cursor/`, `.claude/`, etc. (default `Copy`).                                                                                            |
+| `-Ide`           | `none`, `generic`, `codex`, `cursor`, `vscode`, `code-insiders` (same `.cursor/` projection as `cursor`), `claude`, `copilot`, `gemini`, `windsurf`, `opencode`, `antigravity`. |
+| `-NoInteractive` | Do not prompt; use `none` or set `GLOBAL_AGENT_KIT_IDE`.                                                                                                                        |
+| `-NoAutoDetect`  | When `-Ide` is omitted, do not infer IDE from env/folders.                                                                                                                      |
+| `-DryRun`        | Print actions only; **no** mkdir, copy, or symlink.                                                                                                                             |
+| `-Force`         | Overwrite existing kit/projection/stub.                                                                                                                                         |
+| `-WithDocs`      | Copy `docs/` and root `AGENTS.md` / `README.md` to **target root**.                                                                                                             |
 
 ## Bash
 
@@ -74,8 +74,8 @@ Git Bash on Windows accepts both **`/z/...`** and **`Z:/...`**-style `--target` 
 
 ### Environment (non-interactive)
 
-| Variable | Purpose |
-|----------|---------|
+| Variable               | Purpose                                                            |
+| ---------------------- | ------------------------------------------------------------------ |
 | `GLOBAL_AGENT_KIT_IDE` | Default IDE when `--ide` is omitted and `--no-interactive` is set. |
 
 ## Validate this kit (development)
@@ -92,7 +92,7 @@ VALIDATE_KIT_STRICT=1 ./scripts/validate-kit.sh
 ./scripts/validate-kit.sh --expect-ide=cursor
 ```
 
-Validators scan **`.agents/agents`**, **`.agents/skills/**/SKILL.md`**, **`.agents/rules/*.md`**, and **`.agents/commands/*.md`**. See script headers for **skill quality** warnings (absolute paths, short descriptions).
+Validators scan **`.agents/agents`**, **`.agents/skills/**/SKILL.md`**, **`.agents/rules/_.md`**, and **`.agents/commands/_.md`**. See script headers for **skill quality\*\* warnings (absolute paths, short descriptions).
 
 ## After install
 

@@ -6,9 +6,11 @@ description: Run the most useful validation checks.
 # Test Command
 
 ## Purpose
+
 Run the right validation checks in the right order to establish confidence in the current state of the code — efficiently, without over-testing.
 
 ## When to invoke
+
 - After a change is implemented, before review or merge
 - When a bug is suspected and a failing test would help isolate it
 - As part of the ship command's pre-release gate
@@ -16,12 +18,12 @@ Run the right validation checks in the right order to establish confidence in th
 
 ## Agent delegation
 
-| Step | Agent / Skill | Input | Output |
-|---|---|---|---|
-| 1. Identify test scope | `agents/generalist.md` (if needed) | Changed files | Which test suites and commands are relevant |
-| 2. Run and interpret | `skills/testing/SKILL.md` | Test commands + changed files | Pass/fail results, failure analysis |
-| 3. Diagnose failures | `agents/debugger.md` | Failing test + error output | Root cause hypothesis |
-| 4. Verify coverage gaps | `agents/reviewer.md` | Changed files + test results | Missing test cases for the change |
+| Step                    | Agent / Skill                      | Input                         | Output                                      |
+| ----------------------- | ---------------------------------- | ----------------------------- | ------------------------------------------- |
+| 1. Identify test scope  | `agents/generalist.md` (if needed) | Changed files                 | Which test suites and commands are relevant |
+| 2. Run and interpret    | `skills/testing/SKILL.md`          | Test commands + changed files | Pass/fail results, failure analysis         |
+| 3. Diagnose failures    | `agents/debugger.md`               | Failing test + error output   | Root cause hypothesis                       |
+| 4. Verify coverage gaps | `agents/reviewer.md`               | Changed files + test results  | Missing test cases for the change           |
 
 Steps 3 and 4 are conditional: invoke Debugger only when a failure is non-obvious; invoke Reviewer for coverage gaps only when test completeness is explicitly in scope.
 
@@ -52,6 +54,7 @@ Adjust order based on what is fastest and most likely to catch the relevant fail
 - Recommended next action (fix and re-run / investigate with Debugger / acceptable pre-existing failure)
 
 ## Verification
+
 - All merge-gate checks pass (or failures are documented and accepted)
 - Newly introduced failures are investigated, not ignored
 - The test scope covered the change (not just green on unrelated tests)

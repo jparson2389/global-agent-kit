@@ -1,0 +1,15 @@
+// Default for editors (VS Code markdownlint): handbook profile.
+// Kit trees override this via nested `.markdownlint.jsonc` files (e.g. `.agents/`, `.cursor/`) that extend `.markdownlint.kit.jsonc`.
+{
+    "default": true,
+    "MD007": {
+        "indent": 4
+    },
+    "MD013": false,
+    "MD024": {
+        "siblings_only": true
+    },
+    "MD033": false,
+    "MD041": false,
+    "MD059": false
+}
